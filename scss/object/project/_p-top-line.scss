@@ -1,0 +1,194 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-top-line {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+
+
+  @include mq(md) {
+    padding-top: 4rem;
+    padding-bottom: 18.8rem;
+  }
+}
+
+// CTA LINE友達募集中
+.p-top-line__inner {
+  max-width: 1160px;
+  // max-width: 1100px;
+}
+
+.p-top-line__banner {
+  // 通常時に写真を見せる左側の幅
+  --photo-width: calc(95 / 335 * 100%);
+
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  max-width: 335px;
+  height: 125px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+
+  @include mq(md) {
+    --photo-width: calc(368 / 1100 * 100%);
+
+    max-width: 1100px;
+    height: 300px;
+    border-radius: 10px;
+  }
+}
+
+// 一番奥の写真
+.p-top-line__background {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+// 通常時は右側を不透明な緑で覆う
+.p-top-line__overlay {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--photo-width);
+  background-color: rgba(0, 114, 60, 1);
+
+  transition:
+    left 0.4s ease,
+    background-color 0.4s ease;
+}
+
+// 通常時の文字
+.p-top-line__contents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin-left: var(--photo-width);
+  padding: 12px 8px;
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+
+.p-top-line__phone {
+  display: block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 30px;
+  object-fit: contain;
+
+  @include mq(md) {
+    width: 40px;
+    height: 67px;
+  }
+}
+
+.p-top-line__sub {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+.p-top-line__main {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: $font-bold;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    margin-top: 16px;
+    font-size: clamp(24px, 2.375vw, 38px);
+  }
+}
+
+// ホバー時の文字
+.p-top-line__hover-heading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-inline: 10%;
+
+  font-size: clamp(24px, 2.375vw, 38px);
+  font-weight: $font-bold;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.p-top-line__hover-heading img {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 67px;
+  object-fit: contain;
+}
+
+// 矢印
+.p-top-line__arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 20px;
+  display: block;
+  width: 17px;
+  height: auto;
+  transition: transform 0.4s ease;
+
+  @include mq(md) {
+    top: 50%;
+    right: 7.27%;
+    bottom: auto;
+    width: 42px;
+    transform: translateY(-50%);
+  }
+}
+
+// PC幅で、ホバーできる場合
+@include mq(md) {
+  @media (any-hover: hover) {
+    .p-top-line__banner:hover {
+      .p-top-line__overlay {
+        left: 0;
+        background-color: rgba(0, 114, 60, 0.65);
+      }
+
+      .p-top-line__contents {
+        opacity: 0;
+      }
+
+      .p-top-line__hover-heading {
+        opacity: 1;
+      }
+
+      .p-top-line__arrow {
+        transform: translate(6px, -50%);
+      }
+    }
+  }
+}

@@ -1,0 +1,262 @@
+@use "../../global" as *;
+@use "sass:math";
+
+
+
+
+
+// -----------------------
+
+.p-top-story {
+  // margin-top: 200px;
+
+  // position: relative;
+  // overflow: clip;
+  padding-top: 9rem;
+  padding-bottom: 10rem;
+  position: relative;
+
+  // background-image: url(../image/top-curry-free2.png);
+  // background-repeat: no-repeat;
+
+  @include mq(md) {
+    padding-top: 16rem;
+  }
+}
+
+// 背景３（左）
+.p-top-story::after {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(174 / 375 * 100vw);
+  aspect-ratio: 174 / 136.21;
+
+  background-image: url(../image/top/p-top-story-background3-last.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotate(-170deg);
+
+  bottom: -6rem;
+  left: -3rem;
+  z-index: -1;
+
+  @include mq(md) {
+    width: calc(465 / 1600 * 100vw);
+    aspect-ratio: 465 / 364;
+    bottom: -14rem;
+    left: -4rem;
+  }
+}
+
+.p-top-story__heading {
+  position: relative;
+  text-align: center;
+  // margin-top: 5rem;
+
+  @include mq(md) {
+    // margin-top: 8rem;
+  }
+}
+
+// 背景１（左）
+.p-top-story__heading::before {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(120 / 375 * 100vw);
+  aspect-ratio: 120 / 102.9 ;
+  
+  background-image: url(../image/top/p-top-story-background1-left.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotate(-30deg);
+  
+  top: -5rem;
+  left: 0;
+  z-index: -1;
+  
+  @include mq(md) {
+    width: calc(428 / 1600 * 100%);
+    aspect-ratio: 428 / 367;
+    top: -18rem;
+    left: 7rem;
+  }
+}
+
+// カレー写真
+.p-top-story__heading::after {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(142 / 375 * 100vw);
+  aspect-ratio: 142 / 117;
+  
+  background-image: url(../image/top/p-top-story-cook-sp.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  
+  top: -10rem;
+  right: 0;
+  
+  @include mq(md) {
+    background-image: url(../image/top/p-top-story-cook-pc.png);
+    width: calc(449 / 1600 * 100%);
+    aspect-ratio: 454 / 368;
+    top: -25rem;
+    
+  }
+
+}
+
+.p-top-story__inner {
+  // padding-inline: clamp(24px, 5vw, 96px) 24px;
+
+  // display: grid;
+  // grid-template-columns: 100px minmax(0, 1fr);
+  // gap: clamp(24px, 3vw, 56px);
+
+}
+
+.p-top-story__title {}
+
+.p-top-story__title-icon {
+  margin-inline: auto;
+  margin-top: 1.2rem;
+
+  width: 5rem;
+  
+  @include mq(md) {
+    // width: 11.5rem;
+    width: clamp(6rem, 8vw, 11.5rem);
+  }
+}
+
+.p-top-story__contents {
+  margin-top: 4rem;
+  position: relative;
+
+  @include mq(md) {
+    margin-top: 6.1rem;
+  }
+}
+
+.p-top-story__contents::after {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(116 / 375 * 100%);
+  aspect-ratio: 116 / 106;
+
+  background-image: url(../image/top/p-top-story-sweets-sp.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  // top: 3.6rem;
+  top: 100%;
+  right: 0;
+
+  @include mq(md) {
+    background-image: url(../image/top/p-top-story-sweets-pc.png);
+    width: calc(343 / 1600 * 100%);
+    aspect-ratio: 343 / 280;
+    top: auto;
+    bottom: 9.5rem;
+    right: auto;
+    left: 70%;
+  }
+}
+
+
+.p-top-story__lead {
+  font-size: 1.8rem;
+  font-weight: $font-bold;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  text-align: center;
+  position: relative;
+
+  @include mq(md) {
+    // font-size: 4rem;
+font-size: clamp(2rem, 2.5vw, 4rem);
+    line-height: calc(72 / 40);
+    letter-spacing: 5%;
+    // font-size: clamp(24px, 2.5vw, 40px);
+  }
+}
+
+.p-top-story__lead::before {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(113 / 375 * 100%);
+  aspect-ratio: 113 / 93.7;
+
+  background-image: url(../image/top/p-top-story-hall-sp.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  bottom: 100%;
+  left: 0;
+
+  @include mq(md) {
+    background-image: url(../image/top/p-top-story-hall-pc.png);
+    width: calc(435 / 1600 * 100%);
+    aspect-ratio: 435 / 395;
+    bottom: auto;
+    top: -4rem;
+  }
+}
+
+.p-top-story__text {
+  text-align: center;
+  margin-top: 3rem;
+  position: relative;
+
+  @include mq(md) {
+    margin-top: 6.5rem;
+    // font-size: 2rem;
+    font-size: clamp(1.6rem, 1.25vw, 2rem);
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+  }
+}
+
+// 背景２（右）
+.p-top-story__text::before {
+  position: absolute;
+  content: "";
+  display: block;
+  width: calc(80 / 375 * 100vw);
+  aspect-ratio: 80 / 61.6;
+
+  background-image: url(../image/top/p-top-story-background2-right.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  top: -2rem;
+  right: 1rem;
+  z-index: -1;
+
+  @include mq(md) {
+    width: calc(187 / 1600 * 100vw);
+    aspect-ratio: 187 / 144;
+    top: -18rem;
+    right: 8.3rem;
+  }
+}
+
+
+
+.p-top-story__link {
+  display: flex;
+  justify-content: center;
+  // justify-content: start;
+  margin-top: 3rem;
+
+  @include mq(md) {
+    margin-top: 10rem;
+  }
+}
+
+.p-top-story__button {}

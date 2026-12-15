@@ -1,0 +1,30 @@
+/* 色 */
+$color-main: #5D524B; // rgba(93, 82, 75, 1)
+$color-green: #00723c; // rgba(0, 114, 60, 1)
+$color-orange: #DC7B3D; // rgba(220, 123, 61, 1)
+$color-back-green: rgb(77 150 0 / .15);
+$color-back-basic: #EAE6D9; // rgba(234, 230, 217, 1)
+$color-beige-thin: #B3A897; // タイトル
+
+/* font */
+$font-zen: "Zen Kaku Gothic Antique", sans-serif;
+$font-rocknroll: "RocknRoll One", sans-serif;
+$font-apple: "Homemade Apple", cursive;
+$font-quick: "Quicksand", sans-serif;
+
+$font-regular: 400; // RocknRollOne、HomemadeApple
+$font-medium: 500;  // ZenKakuGothic、Quicksand
+$font-demibold: 600;
+$font-bold: 700; // ZenKakuGothic、
+
+/* ヘッダー高さ */
+$header-height-sp: 7.1rem;
+$header-height-pc: 11.6rem;
+
+// 画面幅「$baseWidth」の時に使いたい「$pixeselsVw」文字サイズ
+// 使用例：「vw(10, 375)」
+@function vw($pixelsVw, $baseWidth:  1080) {
+  @return calc($pixelsVw / $baseWidth * 100vw);
+}
+
+

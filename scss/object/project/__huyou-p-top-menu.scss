@@ -1,0 +1,128 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-top-menu {
+  padding-block: 80px;
+  background-image: url("../image/top/p-top-menu-background-pc.png");
+  background-repeat: no-repeat;
+  background-size: calc(1070 / 1600 * 100%) auto;
+  background-position: right top 120px;
+
+  // min-height: 300px;
+  // background-position: center;
+  // background-size: contain;
+
+}
+
+.p-top-menu__inner {
+  padding-inline: 2rem;
+
+  @include mq(md) {
+    margin-left: auto;
+    max-width: calc(100vw - 130 / 1600 * 100%);
+    padding-inline: 30px 0;
+    
+  }
+}
+
+.p-top-menu__heading {
+  text-align: left;
+  display: flex;
+  column-gap: 5rem;
+}
+
+.p-top-menu__title {
+
+}
+
+.p-top-menu__title-icon {
+
+}
+
+.p-top-menu__contents {
+
+  @include mq(md) {
+    margin-top: 6rem;
+    display: grid;
+    // 左端は253px固定、真ん中は残り全部
+    grid-template-columns:
+      25.3rem minmax(0, 1fr);
+    // align-items: center;
+    gap: 8rem;
+    // 横スクロール禁止
+    // overflow: clip;
+  }
+
+}
+
+.p-top-menu__head {
+  margin-top: 6.6rem;
+}
+
+.p-top-menu__head-body {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  // align-items: flex-start;
+  // 閉じ込める
+  isolation: isolate;
+  column-gap: 4rem;
+  height: 38rem;
+  
+}
+
+.p-top-menu__head-big {
+  writing-mode: vertical-rl;
+  font-size: 3.2rem;
+  font-weight: $font-bold;
+  letter-spacing: 0.5em;
+  line-height: 1.4;
+
+  // position: relative;
+  // z-index: 1;
+  flex-shrink: 0;
+}
+
+.p-top-menu__head-text {
+
+  @include mq(md) {
+    writing-mode: vertical-rl;
+    line-height: calc(31 / 16);
+    letter-spacing: 3%;    
+  }
+}
+
+
+.p-top-menu__slide {
+  // prevボタン等をswiperの外に出す
+  position: relative;
+  width: 100%;
+
+  @include mq(md) {
+    height: 78.6rem;
+    padding-top: 6.6rem;
+  }
+
+}
+
+.p-top-menu__head-footer {
+  @include mq(md) {
+    margin-top: 14.7rem;
+    
+  }
+}
+
+.p-top-menu__guide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @include mq(md) {
+    position: absolute;
+    width: 13.6rem;
+    height: 3.6rem;
+    top: 0;
+    right: 16rem;
+  }
+}

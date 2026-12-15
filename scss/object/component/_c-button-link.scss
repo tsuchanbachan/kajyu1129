@@ -1,0 +1,100 @@
+@use "../../global" as *;
+@use "sass:math";
+
+// リンクボタン（予約、通販）
+.c-button-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+
+  width: 33.5rem;
+  max-width: 100%;
+  min-height: 5.8rem;
+  padding: 0.8rem 1.6rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: $font-bold;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+
+  @include mq(md) {
+    gap: 3rem;
+    min-height: 7.4rem;
+    font-size: 1.6rem;
+    width: calc(340 / 1600 * 100vw);
+  }
+}
+
+.c-button-link img {
+  display: block;
+  flex-shrink: 0;
+  width: 2.8rem;
+  // aspect-ratio: 28 / 22;
+
+  @include mq(md) {
+    width: 3.5rem;
+  }
+}
+
+// 緑（予約）
+.c-button-link--green {
+  background-color: $color-green;
+  border: solid 1px $color-green;
+
+  transition: background-color .4s, color .4s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: #fff;
+      color: $color-green;
+    }
+  }
+}
+
+// オレンジ（通販）
+.c-button-link--orange {
+  background-color: $color-orange;
+  border: solid 1px $color-orange;
+
+  transition: background-color .4s, color .4s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: #fff;
+      color: $color-orange;
+    }
+  }
+}
+
+// CTA（予約ーオレンジ）
+.c-button-link--cta {
+  gap: 6.65rem;
+  background-color: $color-orange;
+  border: solid 1px $color-orange;
+
+  transition: background-color .4s, color .4s;
+
+  @include mq(md) {
+    gap: 7.1rem;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: #fff;
+      color: $color-orange;
+    }
+  }
+}
+
+.c-button-link--cta img {
+  width: 1.6rem;
+
+  @include mq(md) {
+    width: 2.186rem;
+  }
+}

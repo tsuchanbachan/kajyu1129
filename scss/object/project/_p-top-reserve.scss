@@ -1,0 +1,200 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-top-reserve {
+  // 上にはみ出すリボンのスペース
+  padding-top: 32px;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+
+  @include mq(md) {
+    padding-top: 45px;
+    margin-top: .5rem;
+    margin-bottom: 4rem;
+  }
+}
+
+.p-top-reserve__inner {
+  max-width: 1160px;
+  // max-width: 1100px;
+}
+
+.p-top-reserve__panel {
+  position: relative;
+  padding: 60px 12px 20px;
+  border: 3px solid $color-green;
+  border-radius: 6px;
+  background-color: #fff;
+
+  @include mq(md) {
+    padding: 90px 50px 50px;
+    border-width: 4px;
+    border-radius: 10px;
+  }
+}
+
+// リボンと見出し
+.p-top-reserve__heading {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 275px;
+  max-width: calc(100% - 20px);
+  height: 56px;
+
+  // リボン下部の折り返しを避けて文字を配置
+  padding-bottom: 8px;
+
+  background-image: url("../image/common/cta-reserve-ribbonn.svg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #fff;
+  font-size: 18px;
+  font-weight: $font-bold;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+
+  @include mq(md) {
+    top: -4.8rem;
+    width: 51.532rem;
+    height: 10.5rem;
+    gap: 16px;
+    padding-bottom: 3.4rem;
+    font-size: clamp(20px, 2vw, 32px);
+  }
+}
+
+.p-top-reserve__heading img {
+  flex-shrink: 0;
+  width: 22px;
+  height: auto;
+
+  @include mq(md) {
+    width: 36px;
+  }
+}
+
+// 写真・案内・ボタン
+.p-top-reserve__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "photo"
+    "text"
+    "button"
+    "note";
+  row-gap: 1rem;
+
+  @include mq(md) {
+    grid-template-columns:
+      minmax(0, 400px) minmax(0, 1fr) 9.2rem;
+
+    grid-template-areas:
+      "photo text text"
+      "photo button staff"
+      "photo note staff";
+
+    column-gap: clamp(24px, 3.75vw, 60px);
+    // row-gap: 24px;
+    align-items: start;
+
+    grid-template-rows: 29px 1fr 25px;
+    row-gap: 20px;
+  }
+}
+
+.p-top-reserve__photo {
+  grid-area: photo;
+  min-width: 0;
+  aspect-ratio: 305 / 140;
+
+  @include mq(md) {
+    aspect-ratio: 400 / 267;
+  }
+}
+
+.p-top-reserve__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-top-reserve__text {
+  grid-area: text;
+  font-size: 14px;
+  font-weight: $font-medium;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  margin-top: 1rem;
+
+  @include mq(md) {
+    font-size: 16px;
+    margin-top: 0;
+  }
+}
+
+
+.p-top-reserve__button-wrap {
+  grid-area: button;
+  // position: relative;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 1.2rem;
+
+  // justify-self: center;
+  // align-self: end;
+  // text-align: center;
+  
+  @include mq(md) {
+    min-height: 74px;
+    align-self: end;
+    margin-top: 0;
+  }
+
+}
+.p-top-reserve .p-top-reserve__button {
+
+}
+
+.p-top-reserve__arrow {
+  width: 24px;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.p-top-reserve__note {
+  grid-area: note;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    text-align: left;
+    font-size: 14px;
+  }
+}
+
+// PCだけ表示するスタッフのイラスト
+.p-top-reserve__staff {
+  display: none;
+
+  @include mq(md) {
+    grid-area: staff;
+    display: block;
+    align-self: end;
+    width: 70px;
+    height: auto;
+  }
+}

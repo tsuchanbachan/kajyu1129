@@ -1,0 +1,70 @@
+@use "sass:map";
+@use '../../global' as *;
+
+// .p-top-menu-card {
+
+//   @include mq(md) {
+//     // width: calc(750 / 1600 * 100vw);
+//   }
+// }
+
+// .p-top-menu-card img {
+//   object-fit: cover;
+//   width: calc(750 / 1600 * 100vw);
+//   aspect-ratio: 750 / 497;
+
+//   @include mq(sp) {
+//     aspect-ratio: 750 / 497;
+//   }
+// }
+
+// .p-top-menu-card__body {
+//   color: #000;
+//   margin-inline: auto;
+
+//   @include mq(md) {
+//     width: 44.1rem;
+//   }
+// }
+
+// .p-top-menu-card__junre {
+//   background-color: #fff;
+//   padding: .5rem 2rem;
+//   line-height: 1.6;
+//   letter-spacing: 2%;
+//   display: inline-block;
+//   border-radius: 25px;
+//   border: solid .2rem $color-green;
+// }
+
+// .p-top-menu-card__name {
+
+//   font-weight: $font-bold;
+
+//   @include mq(md) {
+//     font-size: 2.4rem;
+//     line-height: 1.6;
+//     letter-spacing: 2%;
+//   }
+
+// }
+
+// .p-top-menu-card__price {
+//     font-weight: $font-bold;
+  
+//     @include mq(md) {
+//       font-size: 1.6rem;
+//       line-height: 1.6;
+//       letter-spacing: 2%;
+//     }
+// }
+
+// .p-top-menu-card__comment {
+
+  
+//     @include mq(md) {
+//       font-size: 1.6rem;
+//       line-height: 1.6;
+//       letter-spacing: 2%;
+//     }
+// }

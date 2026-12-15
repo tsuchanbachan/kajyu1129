@@ -1,0 +1,10 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-top {
+  margin-top: $header-height-sp;
+
+  @include mq(md) {
+    margin-top: $header-height-pc;
+  }
+}

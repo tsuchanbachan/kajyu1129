@@ -1,0 +1,250 @@
+@use "sass:map";
+@use '../../global' as *;
+
+// セクション全体
+.p-top-insta {
+  position: relative;
+  isolation: isolate;
+  // 下にずらす＝写真の高さー重なり高さ
+  padding-top: calc(171 / 375 * 100vw - 3.2rem);
+  padding-bottom: 4rem;
+
+  @include mq(md) {
+    padding-top: calc(730 / 1600 * 100vw - 21.6rem);
+    padding-bottom: 10rem;
+  }
+}
+
+// 上部の写真
+.p-top-insta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 375 / 171;
+
+  background-image: url("../image/top/p-top-insta-head-sp.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  @include mq(md) {
+    background-image: url("../image/top/p-top-insta-head-pc.jpg");
+    aspect-ratio: 1600 / 730; 
+  }
+}
+
+// 上端のベージュの形
+.p-top-insta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 375 / 37;
+  pointer-events: none;
+
+  background-image: url("../image/top/p-top-insta-arch-sp.svg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  @include mq(md) {
+    aspect-ratio: 1600 / 160;
+    background-image: url("../image/top/p-top-insta-arch-pc.svg");
+  }
+}
+
+// 写真に重なる角丸の部分
+.p-top-insta__inner {
+  position: relative;
+  padding-top: 2rem;
+
+  @include mq(md) {
+    padding-top: 8rem;
+  }
+}
+
+// // l-innerの左右余白に合わせて背景を配置
+.p-top-insta__inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 2rem;
+  right: 2rem;
+  border-radius: 1.2rem 1.2rem 0 0;
+  background-color: $color-back-basic;
+  // padding-top: 2rem;
+
+  @include mq(md) {
+    left: 3rem;
+    right: 3rem;
+    // padding-top: 8rem; 
+    // left: 0;
+    // right: 0;
+  }
+}
+
+// 英語とアイコン
+.p-top-insta__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  position: relative;
+  z-index: 0;
+
+  @include mq(md) {
+    padding-bottom: 0;
+  }
+}
+
+// // 既存の共通タイトルのフォントを使用
+// .p-top-insta__title {
+//   font-size: clamp(3.2rem, 10.5vw, 6rem);
+//   line-height: 1.5;
+// }
+
+.p-top-insta__title-icon {
+  // display: block;
+  flex-shrink: 0;
+  width: 4.2rem;
+  // 共通クラスの余白をリセット
+  // margin: 0;
+
+  @include mq(md) {
+      width: clamp(6rem, 8vw, 13.8rem);
+    }
+}
+
+// .p-top-insta__title-icon img {
+//   display: block;
+//   width: 100%;
+//   height: auto;
+// }
+
+// ------------------
+
+// -------------------
+
+// 日本語タイトル
+.p-top-insta__title-ja {
+  margin-top: 1rem;
+  text-align: center;
+
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    margin-top: 2rem;
+  }
+}
+
+// // 本文・投稿エリア
+.p-top-insta__contents {
+  margin-top: 3rem;
+
+  @include mq(md) {
+    margin-top: 7.3rem;
+  }
+}
+
+.p-top-insta__text {
+  text-align: center;
+  padding-inline: calc(17.5 / 335 * 100%);
+}
+
+.p-top-insta__text p {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    font-size: 1.6rem;
+    line-height: 1.8;
+  }
+}
+
+.p-top-insta__text p span {
+  display: inline-block;
+}
+
+// インスタ埋め込み
+.p-top-insta__body {
+  margin-top: 3.6rem;
+
+  @include mq(md) {
+    margin-top: 10rem;
+  }
+}
+
+.p-top-insta__feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+
+  // 145px × 2列 ＋ 間隔15px
+  max-width: 305px;
+  margin-inline: auto;
+
+  @include mq(md) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+
+    // 227px × 5列 ＋ 間隔16px × 4
+    max-width: 1199px;
+  }
+}
+
+.p-top-insta__item {
+  min-width: 0;
+
+  // SPでは4件まで表示
+  &:nth-child(n + 5) {
+    display: none;
+  }
+
+  @include mq(md) {
+    &:nth-child(n + 5) {
+      display: block;
+    }
+  }
+}
+
+.p-top-insta__item a {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  transition: opacity 0.3s ease;
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.p-top-insta__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// ボタン
+.p-top-insta__link {
+  margin-top: 3.6rem;
+  display: flex;
+  justify-content: center;
+
+  @include mq(md) {
+    margin-top: 10rem;
+
+  }
+}

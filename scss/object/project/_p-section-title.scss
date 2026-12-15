@@ -1,0 +1,38 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-section-title {
+  font-family: $font-apple;
+  color: $color-beige-thin;
+
+  // font-size: 3.2rem;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  white-space: nowrap;
+
+  line-height: 1.2;
+  font-weight: $font-regular;
+  // 背景画像より前面
+  position: relative;
+
+  @include mq(md) {
+    // font-size: 8rem;
+    font-size: clamp(4rem, 5vw, 8rem);
+  }
+}
+
+.p-section-title-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+
+
+  // margin-inline: auto;
+  
+  
+
+}
+
+.p-section-title-icon img {
+  // aspect-ratio: 50 / 33;
+
+}

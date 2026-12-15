@@ -1,0 +1,148 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-top-access {
+  padding-top: 4rem;
+  padding-bottom: 0;
+  
+  @include mq(md) {
+    padding-top: 10rem;
+    padding-bottom: 7rem;
+  }
+}
+
+// 英語
+.p-top-access__heading {
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+  // gap: 0.6rem;
+  text-align: center;
+  position: relative;
+  z-index: 0;
+
+  @include mq(md) {
+    padding-bottom: 0;
+  }
+}
+
+// 日本語タイトル
+.p-top-access__title-ja {
+  margin-top: 1rem;
+  text-align: center;
+
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    margin-top: 1.5rem;
+  }
+}
+
+.p-top-access__contents {
+  margin-top: .6rem;
+
+  @include mq(md) {
+    margin-top: .7rem;
+    position: relative;
+  }
+}
+
+
+
+// 地図
+// --------------------
+.p-top-access__map {
+  width: 100%;
+  max-width: 335px;
+  aspect-ratio: 335 / 223;
+  margin-inline: auto;
+
+  // 枠の太さ・角丸は仮の値
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: $color-beige-thin;
+
+  @include mq(md) {
+    max-width: 110rem;
+    aspect-ratio: 1100 / 620;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+}
+
+.p-top-access__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 3px;
+}
+
+// 店舗情報
+// ----------------
+.p-top-access__information-zone {
+  // margin-top: 2rem;
+
+  position: relative;
+  right: auto;
+  bottom: auto;
+
+  // 親の幅を超えて、画面いっぱいに広げる
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  @include mq(md) {
+    margin-top: 0;
+    // width: 55rem;
+    // position: absolute;
+    // right: 16rem;
+    // bottom: -26rem;
+
+    z-index: 1;
+    width: min(55rem, 100%);
+    // 地図の右下へ重ねる
+    margin-top: -14rem;
+    margin-left: auto;
+    margin-right: 0;
+
+    // 1600px幅で右へ90px。狭い画面では移動量を減らす
+    transform: translateX(clamp(0px, calc((100vw - 1160px) / 2), 90px));
+  }
+}
+
+.p-top-access__inner {
+  padding-inline: 2rem;
+
+  @include mq(md) {
+    padding-inline: 3rem;
+  }
+}
+
+.p-top-access__frame {
+  width: 100%;
+  max-width: 335px;
+  margin-inline: auto;
+
+  @include mq(md) {
+    max-width: 110rem;
+  }
+}
+
+// 車アイコン 地図の左端に合わせる
+.p-top-access__title-icon {
+  display: block;
+  width: 4.2rem;
+  // 共通クラスの中央寄せ・余白を解除
+  margin: 0;
+
+  @include mq(md) {
+    width: clamp(6rem, 8vw, 13.8rem);
+  }
+}
+.p-top-access__title-icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+

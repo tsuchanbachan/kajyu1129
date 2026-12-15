@@ -1,0 +1,53 @@
+@use "sass:map";
+@use '../../global' as *;
+
+// ページネーション（枚数表示）
+// .swiper-pagination {
+//   color: #000;
+//   font-size: 1.2rem;
+//   position: static;
+//   width: auto;
+//   white-space: nowrap;
+// }
+
+/* 前へ次への矢印カスタマイズ */
+// .p-top-menu__prev,
+// .p-top-menu__next {
+//   flex: 0 0 2rem;
+//   height: 2rem;
+//   width: 2rem;
+//   padding: 0;
+//   border: 0;
+//   background: transparent center / contain no-repeat;
+//   cursor: pointer;
+
+//   @include mq(md) {
+//     height: 3.6rem;
+//     width: 3.6rem;
+//   }
+
+//   &:disabled {
+//     opacity: 0.35;
+//     cursor: default;
+//   }
+  
+//   &.swiper-button-lock,
+//   &.swiper-button-hidden {
+//     display: none;
+//   }
+// }
+
+// .p-top-menu__prev {
+//   background-image: url(../image/top/p-top-menu-icon-prev.svg);
+// }
+
+/* 次への矢印カスタマイズ */
+// .p-top-menu__next {
+//   background-image: url(../image/top/p-top-menu-icon-next.svg);
+// }
+
+// 画像サイズ調整
+// .swiper-slide img {
+//   height: auto;
+//   width: 100%;
+// }

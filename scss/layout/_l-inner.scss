@@ -1,0 +1,25 @@
+@use "sass:map";
+@use '../global' as *;
+
+.l-inner {
+  // max-width: 980px;
+  padding-inline: 2rem;
+  margin-inline: auto;
+  
+  @include mq(md) {
+    padding-inline: 3rem;
+    max-width: calc(128rem + 3rem + 3rem);
+    
+  }
+}
+
+// .l-inner {
+//   // max-width: 980px;
+//   width: 33.5rem;
+//   margin-inline: auto;
+  
+//   @include mq(md) {
+//     width: 128rem;
+    
+//   }
+// }

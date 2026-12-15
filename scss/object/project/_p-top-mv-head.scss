@@ -1,0 +1,131 @@
+@use "../../global" as *;
+@use "sass:math";
+
+// 必要なのは、１つだけ
+
+// たぶん、不要になる（キャッチコピー部分）
+// トップーmv キャッチコピー
+// .p-top-mv-head {
+//   display: flex;
+//   flex-direction: column;
+//   row-gap: 2.8rem;
+//   position: relative;
+
+//   // で拡大を止める
+//   width: 100%;
+//   max-width: 50rem;
+//   margin-inline: auto;
+
+//   // 画面幅440px（仮）相当で拡大を止める
+//   --mv-art-width: min(100vw, 440px);
+
+//   // PC用にrelative
+//   position: relative;
+
+//   @include mq(md) {
+//     row-gap: 7.5rem;
+//     max-width: none;
+//     // 上に配置するキャッチコピーのスペース
+//     padding-top: 8rem;
+//   }
+// }
+
+.test-p-top-mv-head {
+  width: 100%;
+  max-width: 71rem;
+}
+
+// 「やみつき濃厚スープカレー」の文字
+// .p-top-mv-head__curry {
+//   font-family: $font-rocknroll;
+//   font-size: 2rem;
+//   line-height: 1.6;
+//   letter-spacing: 0.03em;
+//   position: relative;
+
+//   transform: rotate(5deg);
+
+//   align-self: flex-end;
+//   // 少し内側へ調整
+//   margin-inline-end: 1.6rem;
+
+//   @include mq(md) {
+//     position: absolute;
+//     top: 0;
+//     // left: -26.4rem;
+//     // 調整値
+//     left: -13rem;
+//     white-space: nowrap;
+//     font-size: 3.8rem;
+//     transform: rotate(-7deg);
+//     align-self: auto;
+//     margin-inline-end: 0;
+//   }
+// }
+
+// 濃厚カレーの下の括弧
+// .p-top-mv-head__curry::before {
+//   position: absolute;
+//   content: '';
+//   width: 100%;
+//   // height: calc(12 / 375 * 100vw);
+//   aspect-ratio: calc(255 / 12);
+//   background-size: contain;
+//   background-position: center;
+//   background-repeat: no-repeat;
+//   // figma上で複製→角度を0にして書き出す
+//   background-image: url("../image/top/mv-arch-straight-sp.svg");
+//   left: 0;
+//   top: 100%;
+  
+//   @include mq(md) {
+//     background-image: url("../image/top/mv-arch-straight-pc.svg");
+//     aspect-ratio: 468.58 / 18;
+//     left: auto;
+//   }
+// }
+
+// .p-top-mv-head__curry span {
+//   font-size: 2.2rem;
+//   letter-spacing: 0;
+
+//   @include mq(md) {
+//     font-size: 3.8rem;
+//     letter-spacing: 0;
+//   }
+// }
+
+
+
+
+
+// .p-top-mv-head__catch--right {
+//   text-align: right;
+// }
+
+// .p-top-mv-head__sub {
+//   font-size: 1.5rem;
+//   font-weight: $font-bold;
+//   line-height: 1.6;
+//   letter-spacing: 0.03em;
+
+//   @include mq(md) {
+//     // font-size: 2.4rem;
+//     font-size: min(24 / 375 * 100vw, 2rem);
+//   }
+// }
+
+// .p-top-mv-head__main { 
+//   font-family: $font-rocknroll;
+//   font-weight: $font-regular;
+//   font-size: 3.5rem;
+//   line-height: 1.2;
+//   letter-spacing: 0.03em;
+
+//   @include mq(md) {
+//     // font-size: 8rem;
+//     font-size: min(80 / 1600 * 100vw, 8rem);
+//   }
+// }
+
+// .p-top-mv-head__pot {}

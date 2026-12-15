@@ -1,0 +1,101 @@
+@use "../../global" as *;
+@use "sass:math";
+
+// おそらく全部不要
+
+// MVのキャッチコピー部分
+// .p-top-mv-catch {}
+
+// .p-top-mv-catch--left,
+// .p-top-mv-catch--right {
+//   position: relative;
+
+// }
+
+// .p-top-mv-catch--right {
+//   text-align: right;
+//   ;
+// }
+
+// // 葉っぱと湯気
+// .p-top-mv-catch--left::before,
+// .p-top-mv-catch--right::before {
+//   position: absolute;
+//   content: '';
+//   background-size: contain;
+//   background-position: center;
+//   background-repeat: no-repeat;
+
+//   @include mq(md) {}
+// }
+
+// .p-top-mv-catch--left::before {
+//   background-image: url("../image/top/mv-leaf.svg");
+//   width: calc(70.56 / 375 * 100vw);
+//   // height: calc(50.89 / 375 * 100vw);
+//   aspect-ratio: 70.56 / 50.89;
+//   left: -1.1rem;
+//   transform: rotate(-3deg);
+//   bottom: 100%;
+
+//   @include mq(md) {
+//     background-image: url("../image/top/mv-leaf-pc.svg");
+//     width: calc(152 / 1600 * 100vw);
+//     aspect-ratio: 152 / 110;
+//     left: 50%;
+//     bottom: 50%;
+//   }
+// }
+
+// .p-top-mv-catch--right::before {
+//   background-image: url("../image/top/mv-steam-sp.svg");
+//   width: calc(60 / 375 * 100vw);
+//   // height: calc(37.52 / 375 * 100vw);
+//   aspect-ratio: 60 / 37.52;
+//   right: 3.5rem;
+//   bottom: calc(100%);
+//   transform: rotate(7deg);
+
+//   @include mq(md) {
+//     background-image: url("../image/top/mv-steam-pc.svg");
+//     width: calc(126.09 / 1600 * 100vw);
+//     aspect-ratio: 126.09 / 78.84;
+//     right: auto;
+//     left: calc(110 / 1600 * 100vw);
+//     bottom: 35%;
+//     transform: rotate(-33.81deg);
+//   }
+// }
+
+// // 「×（ばってん）」印
+// .p-top-mv-catch--left::after {
+//   position: absolute;
+//   content: '';
+//   // width: calc(86.99 / 375 * 100vw);
+//   width: calc(86.99 / 375 * var(--mv-art-width));
+//   // height: calc(80.86 / 375 * 100vw);
+//   height: calc(80.86 / 375 * var(--mv-art-width));
+//   background-size: contain;
+//   background-position: center;
+//   background-repeat: no-repeat;
+//   background-image: url("../image/top/mv-and-sp.svg");
+//   left: 50%;
+//   top: 100%;
+//   // transform: translate(calc(-60 / 375 * 100vw), calc(-14 / 375 * 100vw));
+//   // 広がりすぎを防ぐ修正
+//   // transform: translate(
+//   //   calc(-60 / 375 * var(--mv-art-width)),
+//   //   calc(-14 / 375 * var(--mv-art-width))
+//   // );
+//   // 文字のぶつかりに対する修正
+//   transform: translate(calc(-60 / 375 * var(--mv-art-width)),
+//       calc(-14 / 375 * var(--mv-art-width) - clamp(0px, (100vw - 375px) * 0.15, 12px))) scale(0.9);
+
+//   @include mq(md) {
+//     background-image: url("../image/top/mv-and-pc.svg");
+//     width: calc(156 / 1600 * 100vw);
+//     aspect-ratio: 156 / 145;
+//     height: auto;
+//     transform: none;
+//   }
+// }

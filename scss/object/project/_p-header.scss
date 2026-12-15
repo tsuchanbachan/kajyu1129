@@ -1,0 +1,87 @@
+@use "../../global" as *;
+@use "sass:math";
+
+// ヘッダー
+.p-header {
+  background-color: $color-back-basic;
+  // padding-block: 1rem .5rem;
+
+  width: 100%;
+  height: $header-height-sp;
+  position: fixed;
+  top: 0;
+  // 「やみつき濃厚スープカレー」が上
+  z-index: 9998;
+  // overflow: hidden;
+
+  @include mq(md) {
+    height: $header-height-pc;
+  }
+}
+
+.p-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 100%;
+  padding-inline: 1.5rem;
+  margin-inline: auto;
+
+  @include mq(md) {
+    padding-inline: 3rem;
+    max-width: calc(148rem + 3rem + 3rem);
+
+  }
+}
+
+.p-header__inner h1 {
+  width: 12rem;
+
+  @include mq(md) {
+    width: 22rem;
+  }
+}
+
+.p-header__inner h1 a {
+  transition: opacity .4s;
+  height: $header-height-sp;
+  display: flex;
+
+  @include mq(md) {
+    height: $header-height-pc;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+}
+
+.p-header__nav-open {
+  content: '';
+  width: 5.6rem;
+  aspect-ratio: 56 / 56;
+  background-image: url("../image/common/icon-circle-brown.svg");
+  /* 要素全体を覆う（トリミングあり） */
+  background-size: cover;
+  /* 中央に配置 */
+  background-position: center;
+  /* 繰り返さない */
+  background-repeat: no-repeat;
+  color: rgba(255, 255, 255, 1);
+  font-size: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @include mq(md) {
+    width: 9.6rem;
+  }
+}
+
+.p-header__nav {
+  display: none;
+}

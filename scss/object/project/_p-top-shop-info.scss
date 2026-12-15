@@ -1,0 +1,61 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-top-shop-info {
+  position: relative;
+  isolation: isolate;
+
+  // 背景の曲線と文字が重ならないための余白
+  padding-block: 5rem 6.4rem;
+
+  // 情報入力用の仮数値
+  padding-top: 60px;
+
+  @include mq(md) {
+    padding: 8.8rem 0 8.8rem 7.55rem;
+  }
+}
+
+.p-top-shop-info::before {
+  content: '';
+  position: absolute;
+  // width: 100%;
+  // aspect-ratio: 618 / 435;
+  background-image: url("../image/top/p-top-access-background-sp.svg");
+
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+
+  @include mq(md) {
+    background-image: url("../image/top/p-top-access-background-pc.svg");
+  }
+}
+
+.p-top-shop-info__inner {
+  padding-inline: 2rem;
+  margin-inline: auto;
+  // テスト
+  max-width: 37.5rem;
+
+  @include mq(md) {
+    padding-inline: 0;
+    max-width: none;
+
+  }
+}
+
+.p-top-shop-info__name {
+  font-size: 1.8rem;
+  font-weight: $font-bold;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: 2.4rem;
+  }
+}
