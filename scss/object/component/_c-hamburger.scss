@@ -1,3 +1,113 @@
 @use "../../global" as *;
 @use "sass:math";
 
+// ハンバーガーメニュー
+.c-hamburger {
+  position: relative;
+  display: block;
+  cursor: pointer;
+
+  // 背景
+  width: 5.6rem;
+  aspect-ratio: 56 / 56;
+  // background-image: url("../image/common/icon-circle-brown.svg");
+  // background-size: cover;
+  // background-position: center;
+  // background-repeat: no-repeat;
+
+  // 文字
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  padding-top: 1.1rem;
+  padding-bottom: 2.6rem;
+  text-align: center;
+
+  @include mq(md) {
+    width: 9.6rem;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    padding-top: 1.7rem;
+    padding-bottom: 5.3rem;
+  }
+}
+
+.c-hamburger.is-active {
+  color: $color-main;
+}
+
+// 擬似要素でmask使用（activeで色変化）
+.c-hamburger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask: url("../image/common/icon-circle-brown.svg") center / cover no-repeat;
+  background-color: $color-main;
+}
+
+.c-hamburger.is-active::before {
+  background-color: #fff;
+}
+
+// 二本線
+.c-hamburger span {
+  position: absolute;
+  display: block;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: .2rem;
+  // is-active時の色変化に対応
+  background-color: currentColor; 
+  border-radius: .2rem;
+  transition: transform .4s ease;
+
+  @include mq(md) {
+    width: 4.8rem;
+  }
+}
+
+.c-hamburger span:nth-of-type(1) {
+  top: 3.2rem;
+
+  @include mq(md) {
+    top: 5.3rem;
+  }
+}
+
+.c-hamburger span:nth-of-type(2) {
+  top: 4.2rem;
+
+  @include mq(md) {
+    top: 6.8rem;
+  }
+}
+
+// // メニューが開いた時の三本線の位置揃えは、
+// .c-hamburger.is-active span:nth-of-type(1),
+// .c-hamburger.is-active span:nth-of-type(2) {
+//   top: 3.7rem;
+//   @include mq(md) {
+//     top: 6.5rem;
+//   }
+// }
+
+// 縦方向の移動は、移動距離（「×」の真ん中であるtop:3.7までの移動距離3.7-3.2=0.5）を指定
+.c-hamburger.is-active span:nth-of-type(1) {
+  transform: translate(-50%, .5rem) rotate(25.69deg);
+  
+    @include mq(md) {
+      transform: translate(-50%, .75rem) rotate(25.69deg);
+    }
+}
+
+.c-hamburger.is-active span:nth-of-type(2) {
+  transform: translate(-50%, -.5rem) rotate(-25.69deg);
+    
+  @include mq(md) {
+    transform: translate(-50%, -.75rem) rotate(-25.69deg);
+  }
+
+}

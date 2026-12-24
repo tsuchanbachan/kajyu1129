@@ -1,18 +1,12 @@
 @use "../../global" as *;
 @use "sass:math";
 
-
-
-
-
-// -----------------------
-
 .p-top-story {
   // margin-top: 200px;
 
   // position: relative;
-  // overflow: clip;
-  padding-top: 9rem;
+  overflow-x: clip;
+  padding-top: 9.3rem;
   padding-bottom: 10rem;
   position: relative;
 
@@ -29,7 +23,7 @@
   position: absolute;
   content: "";
   display: block;
-  width: calc(174 / 375 * 100vw);
+  width: calc(174 / 375 * 100%);
   aspect-ratio: 174 / 136.21;
 
   background-image: url(../image/top/p-top-story-background3-last.png);
@@ -37,15 +31,21 @@
   background-repeat: no-repeat;
   transform: rotate(-170deg);
 
-  bottom: -6rem;
-  left: -3rem;
+  // bottom: -6rem;
+  bottom: calc(0px - 60 / 375 * 100vw);
+  // left: -3rem;
+  right: calc(50% + 42.71 / 375 * 100%);
   z-index: -1;
 
   @include mq(md) {
-    width: calc(465 / 1600 * 100vw);
-    aspect-ratio: 465 / 364;
-    bottom: -14rem;
-    left: -4rem;
+    // width: calc(465 / 1600 * 100vw);
+    width: min(465 / 1600 * 100%, 46.5rem);
+    // aspect-ratio: 465 / 364;
+    // bottom: -14rem;
+    bottom: calc(0px - 140 / 1600 * 100vw);
+    // left: -4rem;
+    // left: auto;
+    right: calc(50% + min(350 / 1600 * 100%, 35rem));
   }
 }
 
@@ -53,6 +53,7 @@
   position: relative;
   text-align: center;
   // margin-top: 5rem;
+  overflow-x: clip;
 
   @include mq(md) {
     // margin-top: 8rem;
@@ -64,7 +65,7 @@
   position: absolute;
   content: "";
   display: block;
-  width: calc(120 / 375 * 100vw);
+  width: calc(120 / 375 * 100%);
   aspect-ratio: 120 / 102.9 ;
   
   background-image: url(../image/top/p-top-story-background1-left.png);
@@ -72,15 +73,21 @@
   background-repeat: no-repeat;
   transform: rotate(-30deg);
   
-  top: -5rem;
-  left: 0;
+  // top: -5rem;
+  bottom: calc(45 / 375 * 100vw);
+  // left: 0;
+  right: calc(50% + 73.78 / 375 * 100%);
   z-index: -1;
   
   @include mq(md) {
-    width: calc(428 / 1600 * 100%);
-    aspect-ratio: 428 / 367;
-    top: -18rem;
-    left: 7rem;
+    // width: calc(428 / 1600 * 100%);
+    width: min(428 / 1600 * 100%, 42.8rem);
+    // aspect-ratio: 428 / 367;
+    // top: -18rem;
+    bottom: calc(12.4 / 1600 * 100vw);
+    // left: 7rem;
+    // left: auto;
+    right: calc(50% + min(300 / 1600 * 100%, 30rem));
   }
 }
 
@@ -89,21 +96,36 @@
   position: absolute;
   content: "";
   display: block;
-  width: calc(142 / 375 * 100vw);
-  aspect-ratio: 142 / 117;
+  // width: calc(142 / 375 * 100vw);
+  // width: calc(160 / 375 * 100%);
+  // 中間サイズ対応のため160→140へ
+  width: calc(140 / 375 * 100%);
+  // aspect-ratio: 142 / 117;
+  aspect-ratio: 500 / 368;
   
-  background-image: url(../image/top/p-top-story-cook-sp.png);
+  // background-image: url(../image/top/p-top-story-cook-sp.png);
+  background-image: url(../image/top/p-top-story-cook-pc.png);
   background-size: contain;
   background-repeat: no-repeat;
   
-  top: -10rem;
-  right: 0;
+  // top: -10rem;
+  bottom: calc(100% - 18 / 375 * 100vw);
+  // right: 0;
+  // left: calc(50% + 45.5 / 375 * 100%);
+  // 中間サイズ対応のためwidth縮小→左へずらす
+  left: calc(50% + 50 / 375 * 100%);
   
+  // 1600pxを超えたら幅500pxのまま、隠れていた右側が少しずつ見える
   @include mq(md) {
-    background-image: url(../image/top/p-top-story-cook-pc.png);
-    width: calc(449 / 1600 * 100%);
-    aspect-ratio: 454 / 368;
-    top: -25rem;
+    // width: calc(500 / 1600 * 100%);
+    // 最大500
+    // bottom: calc(100% -1.8rem);
+    bottom: calc(100% - 121 / 1600 * 100vw);
+    // top: -25rem;
+    width: min(500 / 1600 * 100%, 50rem);
+    right: auto;
+    // 真ん中からの距離347
+    left: calc(50% + min(347 / 1600 * 100%, 34.7rem));
     
   }
 
@@ -145,31 +167,36 @@
   position: absolute;
   content: "";
   display: block;
-  width: calc(116 / 375 * 100%);
-  aspect-ratio: 116 / 106;
+  width: calc(130 / 375 * 100%);
+  // aspect-ratio: 116 / 106;
+  aspect-ratio: 343 / 280;
 
-  background-image: url(../image/top/p-top-story-sweets-sp.png);
+  // background-image: url(../image/top/p-top-story-sweets-sp.png);
+  background-image: url(../image/top/p-top-story-sweets-pc.png);
   background-size: contain;
   background-repeat: no-repeat;
 
   // top: 3.6rem;
   top: 100%;
-  right: 0;
+  // right: 0;
+  left: calc(50% + 71.5 / 375 * 100%);
 
   @include mq(md) {
     background-image: url(../image/top/p-top-story-sweets-pc.png);
-    width: calc(343 / 1600 * 100%);
-    aspect-ratio: 343 / 280;
+    width: min(343 / 1600 * 100%, 34.3rem);
+    // aspect-ratio: 343 / 280;
     top: auto;
-    bottom: 9.5rem;
-    right: auto;
-    left: 70%;
+    // bottom: 9.5rem;
+    bottom: calc(95 / 1600 * 100vw);
+    // right: auto;
+    // left: 70%;
+    left: calc(50% + min(314 / 1600 * 100%, 31.4rem));
   }
 }
 
 
 .p-top-story__lead {
-  font-size: 1.8rem;
+  font-size: min(18 / 375 * 100vw, 1.8rem);
   font-weight: $font-bold;
   line-height: 1.8;
   letter-spacing: 0.03em;
@@ -189,22 +216,30 @@ font-size: clamp(2rem, 2.5vw, 4rem);
   position: absolute;
   content: "";
   display: block;
-  width: calc(113 / 375 * 100%);
-  aspect-ratio: 113 / 93.7;
+  // width: calc(113 / 375 * 100%);
+  width: calc(140 / 375 * 100%);
+  aspect-ratio: 590 / 395;
 
-  background-image: url(../image/top/p-top-story-hall-sp.png);
+  // background-image: url(../image/top/p-top-story-hall-sp.png);
+  background-image: url(../image/top/p-top-story-hall-pc.png);
   background-size: contain;
   background-repeat: no-repeat;
 
   bottom: 100%;
-  left: 0;
+  // left: 0;
+  right: calc(50% + 74.5 / 375 * 100%);
 
   @include mq(md) {
-    background-image: url(../image/top/p-top-story-hall-pc.png);
-    width: calc(435 / 1600 * 100%);
-    aspect-ratio: 435 / 395;
+    // background-image: url(../image/top/p-top-story-hall-pc.png);
+    // width: calc(435 / 1600 * 100%);
+    width: min(590 / 1600 * 100%, 59rem);
+    // aspect-ratio: 435 / 395;
+    // aspect-ratio: 590 / 395;
     bottom: auto;
-    top: -4rem;
+    // top: -4rem;
+    top: calc(0px - 40 / 1600 * 100vw);
+    // left: auto;
+    right: calc(50% + min(365 / 1600 * 100%, 36.5rem));
   }
 }
 
@@ -234,15 +269,21 @@ font-size: clamp(2rem, 2.5vw, 4rem);
   background-size: contain;
   background-repeat: no-repeat;
 
-  top: -2rem;
-  right: 1rem;
+  // top: -2rem;
+  top: calc(0px - 20 / 375 * 100vw);
+  // right: 1rem;
+  left: calc(50% + 95.5 / 375 * 100%);
   z-index: -1;
 
   @include mq(md) {
-    width: calc(187 / 1600 * 100vw);
-    aspect-ratio: 187 / 144;
-    top: -18rem;
-    right: 8.3rem;
+    // width: calc(187 / 1600 * 100vw);
+    width: min(187 / 1600 * 100%, 18.7rem);
+    // aspect-ratio: 187 / 144;
+    // top: -18rem;
+    top: calc(0px - 180 / 1600 * 100vw);
+    // right: 8.3rem;
+    // right: auto;
+    left: calc(50% + min(525 / 1600 * 100%, 52.5rem)); 
   }
 }
 

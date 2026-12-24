@@ -23,7 +23,7 @@ $header-height-pc: 11.6rem;
 
 // 画面幅「$baseWidth」の時に使いたい「$pixeselsVw」文字サイズ
 // 使用例：「vw(10, 375)」
-@function vw($pixelsVw, $baseWidth:  1080) {
+@function vw($pixelsVw, $baseWidth: 1600) {
   @return calc($pixelsVw / $baseWidth * 100vw);
 }
 

@@ -1,3 +1,38 @@
+// ハンバーガー
+$("#js-hamburger").click(function () {
+  const isOpen = !$(this).hasClass("is-active");
+
+  $(this).toggleClass("is-active", isOpen);
+  $("#js-drawer").toggleClass("is-active", isOpen);
+  $("#js-overlay").toggleClass("is-active", isOpen);
+  $("body").toggleClass("is-drawer-open", isOpen);
+});
+
+/* リンクのクリックでもメニューを閉じる */
+$(".p-drawer__body a, #js-overlay").click(function () {2400
+
+  const $hamburger = $("#js-hamburger");
+
+  if ($hamburger.hasClass("is-active")) {
+    $hamburger.trigger("click");
+  }
+});
+
+// 追従タブのボタン
+const topMv = document.querySelector(".p-top-mv");
+const fixedTab = document.querySelector(".p-tab");
+
+if (topMv && fixedTab) {
+  const observer = new IntersectionObserver(([entry]) => {
+    const hasPassedMv =
+      !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+
+    fixedTab.classList.toggle("is-visible", hasPassedMv);
+  });
+
+  observer.observe(topMv);
+}
+
 // トップページのメニュースライダー（swiper）
 // -----------------------------------
 const menuSlide = document.querySelector('.p-top-menu__slide');

@@ -1,25 +1,29 @@
 @use "sass:map";
 @use '../global' as *;
 
-.l-inner {
-  // max-width: 980px;
-  padding-inline: 2rem;
-  margin-inline: auto;
-  
-  @include mq(md) {
-    padding-inline: 3rem;
-    max-width: calc(128rem + 3rem + 3rem);
-    
-  }
-}
-
 // .l-inner {
-//   // max-width: 980px;
-//   width: 33.5rem;
+//   // padding-inline: 2rem;
+
 //   margin-inline: auto;
+//   width: 33.5rem;
   
 //   @include mq(md) {
+//     // padding-inline: 3rem;
+//     // max-width: calc(128rem + 3rem + 3rem);
+
 //     width: 128rem;
     
 //   }
 // }
+
+.l-inner {
+  max-width: 136rem;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @include mq(md) {
+    padding-inline: 4rem;
+  }
+}
+

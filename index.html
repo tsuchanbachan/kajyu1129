@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Quicksand:wght@300..700&family=RocknRoll+One&family=Zen+Kaku+Gothic+Antique&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Quicksand:wght@300..700&family=RocknRoll+One&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap"
     rel="stylesheet">
   <!-- css -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
@@ -28,38 +28,79 @@
 
     <!-- ヘッダー -->
     <header class="p-header">
+
       <div class="p-header__inner">
         <h1>
           <a href="#">
-            <!-- <picture> -->
-              <!-- <source media="(min-width: 768px)" srcset="./image/common/logo-row.svg" alt="菓樹のロゴマーク"> -->
               <img src="./image/common/logo-row.svg" alt="スープカレーの菓樹">
-            <!-- </picture> -->
           </a>
         </h1>
-
         <!-- ハンバーガーボタン -->
-        <button class="p-header__nav-open c-hamburger">
-          <span>MENU</span>
+        <button class="p-header__hamburger c-hamburger" id="js-hamburger">
+          MENU
           <span></span>
           <span></span>
         </button>
+      </div>
 
-        <!-- ナビゲーション -->
-        <nav class="p-header__nav" aria-label="ヘッダーナビゲーション">
-          <ul>
-            <li>
-              <a href="#">about</a>
-            </li>
-            <li>
-              <a href="#">menu</a>
-            </li>
-            <li>
-              <a href="#">company</a>
-            </li>
-          </ul>
-          <!-- <a href="#" class="c-button c-button--head">お問い合わせ</a> -->
-        </nav>
+      <!-- 背景のオーバーレイ -->
+      <div class="p-header__overlay" id="js-overlay" aria-hidden="true"></div>
+
+      <!-- ナビゲーション -->
+      <div class="p-header__drawer p-drawer" id="js-drawer" aria-label="ヘッダーナビゲーション">
+        <div class="p-drawer__inner">
+          <div class="p-drawer__contents">
+            <div class="p-drawer__body">
+              <nav>
+                <ul>
+                  <li class="p-drawer__list p-drawer__list--about">
+                    <a href="#">菓樹について</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--menu">
+                    <a href="#">メニュー</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--company">
+                    <a href="#">会社概要</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--access">
+                    <a href="#">アクセス</a>
+                  </li>
+  
+                </ul>
+              </nav>
+
+              <div class="p-drawer__line">
+                <a href="">LINE公式アカウント友達募集中</a>
+              </div>
+              
+              <div class="p-drawer__buttons">
+                <a class="p-drawer__button c-button-link c-button-link--green" href="#">
+                  <span>お席を予約する</span>
+                </a>
+                <a class="p-drawer__button c-button-link c-button-link--orange" href="https://nachurarufamu.stores.jp" target="_blank">
+                  <!-- <img class="c-button-link__icon" src="./image/common/icon-shop.svg" alt=""> -->
+                  <span>通販で購入する</span>
+                </a>
+              </div>
+
+            </div>
+            <div class="p-drawer__foot">
+              <dl>
+                <dt>営業時間</dt>
+                <dd>
+                  <time datetime="11:00">11:00</time> - <time datetime="21:00"></time>
+                  <span class="no-break">（ラストオーダー <time datetime="20:00">20:00</time>）</span>
+                </dd>
+              </dl>
+              <dl>
+                <dt>定休日</dt>
+                <dd>木曜日・年末年始</dd>
+              </dl>
+            </div>
+            
+          </div>
+        </div>
+
       </div>
     </header>
 
@@ -68,13 +109,6 @@
       <!-- mv -->
       <div class="p-top__mv p-top-mv">
         <div class="p-top-mv__body">
-          
-          <!-- <div class="p-top-mv__image">
-            <picture>
-              <source media="(min-width: 768px)" srcset="./image/top/mv-pc.png">
-              <img src="./image/top/mv-sp.png" alt="">
-            </picture>
-          </div> -->
 
           <div class="p-top-mv__image">
             <video autoplay muted loop playsinline>
@@ -85,53 +119,32 @@
           <div class="p-top-mv__contents">
             <div class="p-top-mv__contents-inner">
 
-              <!-- <div class="p-top-mv__contents-head p-top-mv-head">
-                <p class="p-top-mv-head__curry">
+              <div class="p-top-mv__head">
+
+                <p class="p-top-mv__catch">
                   やみつき濃厚<span>スープカレー</span>
                 </p>
-                <div class="p-top-mv-head__catch  p-top-mv-catch  p-top-mv-catch--left">
-                  <p class="p-top-mv-head__sub">20種類以上を自家ブレンドした</p>
-                  <p class="p-top-mv-head__main">スパイス</p>
+                <div class="p-top-mv__contents-head test-p-top-mv-head">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="./image/top/test-mv-catch-pc.png">
+                    <img src="./image/top/test-mv-catch-sp.png" alt="20種類以上を自家ブレンドしたスパイスと、ここでしか味わえないグツグツ石鍋">
+                  </picture>
                 </div>
-                <div class="p-top-mv-head__catch  p-top-mv-catch  p-top-mv-catch--right">
-                  <p class="p-top-mv-head__sub">ここでしか味わえない</p>
-                  <p class="p-top-mv-head__main">グツグツ石鍋</p>
-                </div>
-              </div> -->
-              <!-- <p class="p-top-mv-head__curry">
-                やみつき濃厚<span>スープカレー</span>
-              </p> -->
-
-<div class="p-top-mv__head">
-
-  <p class="p-top-mv__catch">
-    やみつき濃厚<span>スープカレー</span>
-  </p>
-  <div class="p-top-mv__contents-head test-p-top-mv-head">
-    <picture>
-      <source media="(min-width: 768px)" srcset="./image/top/test-mv-catch-pc.png">
-      <img src="./image/top/test-mv-catch-sp.png" alt="20種類以上を自家ブレンドしたスパイスと、ここでしか味わえないグツグツ石鍋">
-    </picture>
-  </div>
-</div>
+              </div>
 
               <p class="p-top-mv__contents-text">
-
                   厳選した20種類以上のスパイスを独自にブレンドし、豊かな香りと奥深い味わいに仕上げました。<br>
                   アツアツの石鍋でご提供することで最後のひと口までスパイスの芳醇な香りと旨みをお楽しみいただけます。<br>
                   素材と調理法にこだわった、格別のスープカレーです。
-
               </p>
               <div class="p-top-mv__contents-link-area">
                 <div class="p-top-mv__contents-link-wrap">
                   <a class="c-button-link c-button-link--green" href="#">
-                    <img class="c-button-link__icon" src="./image/common/icon-reserve.svg" alt="">
                     <span>お席を予約する</span>
                   </a>
                 </div>
                 <div class="p-top-mv__contents-link-wrap">
-                  <a class="c-button-link c-button-link--orange" href="#">
-                    <img class="c-button-link__icon" src="./image/common/icon-shop.svg" alt="">
+                  <a class="c-button-link c-button-link--orange" href="https://nachurarufamu.stores.jp" target="_blank">
                     <span>通販で購入する</span>
                   </a>
                 </div>
@@ -150,7 +163,8 @@
               Our story
             </h2>
             <span class="p-top-story__title-icon p-section-title-icon">
-              <img src="./image/top/sec-title-hand.svg" alt="セクションタイトルのアイコン">
+              <!-- <img src="./image/top/sec-title-hand.svg" alt="セクションタイトルのアイコン"> -->
+              <img src="./image/common/icon-title-hand.svg" alt="セクションタイトルのアイコン">
             </span>
           </div>
         </div>
@@ -167,7 +181,7 @@
               スープカレーとの出会いを経て、<br class="sp">20年以上にわたり、<br>
               この場所で「おいしい」を届けてきました。<br><br>
               これまでの歩みを大切にしながら、<br>
-              これからも新しいおいしさに挑戦していきます。<br>
+              これからも新しいおいしさに挑戦して<span class="no-break">いきます。</span><br>
             </p>
           </div>
 
@@ -193,148 +207,148 @@
 
       <!-- menu -->
       <section class="p-top-menu">
-        <div class="p-top-menu__inner">
-
-          <!-- grid1 英語とアイコン -->
-          <div class="p-top-menu__heading">
-            <h2 id="" class="p-top-menu__title p-section-title">
-              Kajyu menu
-            </h2>
-            <span class="p-top-menu__title-icon p-section-title-icon">
-              <img src="./image/top/sec-title-menu.svg" alt="タイトルアイコン">
-            </span>
-          </div>
-
-          <!-- grid2 日本語タイトル -->
-          <!-- <p id="top-menu-title" class="p-top-menu__title-ja">メニュー</p> -->
-          <p id="top-menu-title" class="p-top-menu__title-ja p-section-title-ja p-section-tite-ja--vertical">メニュー</p>
-
-          <!-- grid3 本文 -->
-          <div class="p-top-menu__text">
-            <p>
-              テキストが入ります。テキストが入ります。
-              テキストが入ります。テキストが入ります。
-              テキストが入ります。テキストが入ります。
-            </p>
-          </div>
-
-          <!-- grid4 スライド -->
-          <div class="p-top-menu__slide">
-            <!-- ↓ 公式ページ -->
-            <div class="swiper">
-              <div class="swiper-wrapper">
-                <!-- １枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-curry-pc.png">
-                    <img src="./image/top/p-top-menu-slide-curry-sp.png" alt="スープカレー">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">スープカレー</p>
-                    <p class="p-top-menu-card__name">農園野菜と自家製もち豚チャーシューの
-                      スープカレー</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">一度食べたらやみつきの当店の人気No1です！</p>
-                  </div>
-                </a>
-          
-                <!-- ２枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-rice-pc.png">
-                    <img src="./image/top/p-top-menu-slide-rice-sp.png" alt="オムライス">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">その他のお食事</p>
-                    <p class="p-top-menu-card__name">ふわトロ石鍋チーズオムライス</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">トロ〜ッと糸引くチーズ♡菓樹渾身の三重奏です！</p>
-                  </div>
-                </a>
-          
-                <!-- ３枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-sweets-pc.png">
-                    <img src="./image/top/p-top-menu-slide-sweets-sp.png" alt="スィーツ">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">スイーツ&ドリンク</p>
-                    <p class="p-top-menu-card__name">ソフトクリーム<br>ミニパフェ</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">ミニパフェやソフトクリームも人気です！</p>
-                  </div>
-                </a>
-
-                <!-- 再）１枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-curry-pc.png">
-                    <img src="./image/top/p-top-menu-slide-curry-sp.png" alt="スープカレー">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">スープカレー</p>
-                    <p class="p-top-menu-card__name">農園野菜と自家製もち豚チャーシューの
-                      スープカレー</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">一度食べたらやみつきの当店の人気No1です！</p>
-                  </div>
-                </a>
-                
-                <!-- 再）２枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-rice-pc.png">
-                    <img src="./image/top/p-top-menu-slide-rice-sp.png" alt="オムライス">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">その他のお食事</p>
-                    <p class="p-top-menu-card__name">ふわトロ石鍋チーズオムライス</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">トロ〜ッと糸引くチーズ♡菓樹渾身の三重奏です！</p>
-                  </div>
-                </a>
-                
-                <!-- 再）３枚目 -->
-                <a href="#" class="swiper-slide p-top-menu-card">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-sweets-pc.png">
-                    <img src="./image/top/p-top-menu-slide-sweets-sp.png" alt="スィーツ">
-                  </picture>
-                  <div class="p-top-menu-card__body">
-                    <p class="p-top-menu-card__junre">スイーツ&ドリンク</p>
-                    <p class="p-top-menu-card__name">ソフトクリーム<br>ミニパフェ</p>
-                    <p class="p-top-menu-card__price"><span>1,300</span>円</p>
-                    <p class="p-top-menu-card__comment">ミニパフェやソフトクリームも人気です！</p>
-                  </div>
-                </a>
-
-              </div>
-            </div>
-          
-            <div class="p-top-menu__guide">
-              <!-- 前後の矢印（前へ） -->
-              <!-- <div class="swiper-button-prev"></div> -->
-              <button type="button" class="p-top-menu__prev" aria-label="前のスライド"></button>
-              <!-- ページネーション（枚数表示） -->
-              <div class="swiper-pagination"></div>
-              <!-- 前後の矢印（後へ） -->
-              <!-- <div class="swiper-button-next"></div> -->
-              <button type="button" class="p-top-menu__next" aria-label="次のスライド"></button>
-            </div>
-          
-          </div>
-
-          <!-- grid5 リンクボタンエリア -->
-          <div class="p-top-menu__link">
-            <!-- moreリンク -->
-            <a href="#" class="p-top-menu__button c-button-more">
-              <span>メニューをもっと見る</span>
-              <span class="c-button-more__circle" aria-hidden="true">
-                <img class="c-button-more__background" src="./image/common/icon-circle-green.svg" alt="リンクボタン">
-                <img class="c-button-more__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="ボタンの矢印">
+        <div class="l-inner">
+          <div class="p-top-menu__inner">
+  
+            <!-- grid1 英語とアイコン -->
+            <div class="p-top-menu__heading">
+              <h2 id="" class="p-top-menu__title p-section-title">
+                Kajyu menu
+              </h2>
+              <span class="p-top-menu__title-icon p-section-title-icon">
+                <img src="./image/common/icon-title-menu.svg" alt="タイトルアイコン">
               </span>
-            </a>
+            </div>
+  
+            <!-- grid2 日本語タイトル -->
+            <p id="top-menu-title" class="p-top-menu__title-ja p-section-title-ja p-section-title-ja--vertical">メニュー</p>
+  
+            <!-- grid3 本文 -->
+            <div class="p-top-menu__text">
+              <p>
+                ふわっと香り広がるスープカレーを石鍋でどうぞ。<br>その日の気分に合わせて、<br class="pc">お好きな一皿をお選びください。
+              </p>
+            </div>
+  
+            <!-- grid4 スライド -->
+            <div class="p-top-menu__slide">
+              <!-- ↓ 公式ページ -->
+              <div class="swiper">
+                <div class="swiper-wrapper">
+                  <!-- １枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-curry-pc.png">
+                      <img src="./image/top/p-top-menu-slide-curry-sp.png" alt="スープカレー">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">スープカレー</p>
+                      <p class="p-top-menu-card__name">農園野菜と自家製もち豚チャーシューの
+                        スープカレー</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">一度食べたらやみつきの当店の人気<span class="no-break">No1</span>です！</p>
+                    </div>
+                  </a>
+            
+                  <!-- ２枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-rice-pc.png">
+                      <img src="./image/top/p-top-menu-slide-rice-sp.png" alt="オムライス">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">その他のお食事</p>
+                      <p class="p-top-menu-card__name">ふわトロ石鍋チーズオムライス</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">トロ〜ッと糸引くチーズ♡菓樹渾身の三重奏です！</p>
+                    </div>
+                  </a>
+            
+                  <!-- ３枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-sweets-pc.png">
+                      <img src="./image/top/p-top-menu-slide-sweets-sp.png" alt="スィーツ">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">スイーツ&ドリンク</p>
+                      <p class="p-top-menu-card__name">ソフトクリーム<br>ミニパフェ</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">ミニパフェやソフトクリームも人気です！</p>
+                    </div>
+                  </a>
+  
+                  <!-- 再）１枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-curry-pc.png">
+                      <img src="./image/top/p-top-menu-slide-curry-sp.png" alt="スープカレー">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">スープカレー</p>
+                      <p class="p-top-menu-card__name">農園野菜と自家製もち豚チャーシューの
+                        スープカレー</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">一度食べたらやみつきの当店の人気<span class="no-break">No1</span>です！</p>
+                    </div>
+                  </a>
+                  
+                  <!-- 再）２枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-rice-pc.png">
+                      <img src="./image/top/p-top-menu-slide-rice-sp.png" alt="オムライス">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">その他のお食事</p>
+                      <p class="p-top-menu-card__name">ふわトロ石鍋チーズオムライス</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">トロ〜ッと糸引くチーズ♡菓樹渾身の三重奏です！</p>
+                    </div>
+                  </a>
+                  
+                  <!-- 再）３枚目 -->
+                  <a href="#" class="swiper-slide p-top-menu-card">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/top/p-top-menu-slide-sweets-pc.png">
+                      <img src="./image/top/p-top-menu-slide-sweets-sp.png" alt="スィーツ">
+                    </picture>
+                    <div class="p-top-menu-card__body">
+                      <p class="p-top-menu-card__junre">スイーツ&ドリンク</p>
+                      <p class="p-top-menu-card__name">ソフトクリーム<br>ミニパフェ</p>
+                      <p class="p-top-menu-card__price"><span>1,300</span>円</p>
+                      <p class="p-top-menu-card__comment">ミニパフェやソフトクリームも人気です！</p>
+                    </div>
+                  </a>
+  
+                </div>
+              </div>
+            
+              <div class="p-top-menu__guide">
+                <!-- 前後の矢印（前へ） -->
+                <!-- <div class="swiper-button-prev"></div> -->
+                <button type="button" class="p-top-menu__prev" aria-label="前のスライド"></button>
+                <!-- ページネーション（枚数表示） -->
+                <div class="swiper-pagination"></div>
+                <!-- 前後の矢印（後へ） -->
+                <!-- <div class="swiper-button-next"></div> -->
+                <button type="button" class="p-top-menu__next" aria-label="次のスライド"></button>
+              </div>
+            
+            </div>
+  
+            <!-- grid5 リンクボタンエリア -->
+            <div class="p-top-menu__link">
+              <!-- moreリンク -->
+              <a href="#" class="p-top-menu__button c-button-more">
+                <span>メニューをもっと見る</span>
+                <span class="c-button-more__circle" aria-hidden="true">
+                  <img class="c-button-more__background" src="./image/common/icon-circle-green.svg" alt="リンクボタン">
+                  <img class="c-button-more__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="ボタンの矢印">
+                </span>
+              </a>
+            </div>
+  
           </div>
 
         </div>
@@ -343,7 +357,7 @@
       <!-- ショップCTA（バナー） -->
       <div class="p-top-shop">
         <div class="p-top-shop__inner l-inner">
-          <a href="#">
+          <a href="https://nachurarufamu.stores.jp" target="_blank">
             <picture>
               <source media="(min-width: 768px)" srcset="./image/common/banner-shop-pc.jpg">
               <img src="./image/common/banner-shop-sp.jpg" alt="">
@@ -354,136 +368,143 @@
 
       <!-- インスタ -->
       <section class="p-top-insta">
-        <div class="p-top-insta__inner l-inner">
-          <div class="p-top-insta__heading">
-            <h2 id="" class="p-top-insta__title p-section-title">
-              Instagram
-            </h2>
-            <span class="p-top-insta__title-icon p-section-title-icon">
-              <img src="./image/top/sec-title-insta.svg" alt="タイトルアイコン">
-            </span>
-          </div>
-          <p id="top-insta-title" class="p-top-insta__title-ja p-section-title-ja">インスタグラム</p>
-
-
-          <div class="p-top-insta__contents">
-            <div class="p-top-insta__text">
-              <p>
-                メニューやお知らせ、現在の菓樹の様子などを紹介させて<span>いただいています。</span>
-              </p>
+        <!-- <div class="p-top-insta__inner l-inner"> -->
+        <div class="l-inner">
+          <div class="p-top-insta__inner">
+            
+            <div class="p-top-insta__heading">
+              <h2 id="" class="p-top-insta__title p-section-title">
+                Instagram
+              </h2>
+              <span class="p-top-insta__title-icon p-section-title-icon">
+                <img src="./image/common/icon-title-insta.svg" alt="タイトルアイコン">
+              </span>
             </div>
-  
-            <!-- インスタ埋め込み -->
-            <div class="p-top-insta__body">
-              <ul class="p-top-insta__feed">
-                <li class="p-top-insta__item">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <img src="./image/top/p-top-insta-01.jpg" alt="11月の営業カレンダー" loading="lazy">
-                  </a>
-                </li>
+            <p id="top-insta-title" class="p-top-insta__title-ja p-section-title-ja">インスタグラム</p>
 
-                <li class="p-top-insta__item">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <img src="./image/top/p-top-insta-02.jpg" alt="スタッフ募集のお知らせ" loading="lazy">
-                  </a>
-                </li>
 
-                <li class="p-top-insta__item">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <img src="./image/top/p-top-insta-03.jpg" alt="フレッシュジュースの紹介" loading="lazy">
-                  </a>
-                </li>
+            <div class="p-top-insta__contents">
+              <div class="p-top-insta__text">
+                <p>
+                  メニューやお知らせ、現在の菓樹の様子などを紹介させて<span>いただいています。</span>
+                </p>
+              </div>
+    
+              <!-- インスタ埋め込み -->
+              <div class="p-top-insta__body">
+                <ul class="p-top-insta__feed">
+                  <li class="p-top-insta__item">
+                    <a href="https://www.instagram.com/naturalfarm_kajyu/" target="_blank" rel="noopener noreferrer">
+                      <img src="./image/top/p-top-insta-01.jpg" alt="11月の営業カレンダー" loading="lazy">
+                    </a>
+                  </li>
 
-                <li class="p-top-insta__item">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <img src="./image/top/p-top-insta-04.jpg" alt="営業日のお知らせ" loading="lazy">
-                  </a>
-                </li>
+                  <li class="p-top-insta__item">
+                    <a href="https://www.instagram.com/naturalfarm_kajyu/" target="_blank" rel="noopener noreferrer">
+                      <img src="./image/top/p-top-insta-02.jpg" alt="スタッフ募集のお知らせ" loading="lazy">
+                    </a>
+                  </li>
 
-                <li class="p-top-insta__item">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <img src="./image/top/p-top-insta-05.jpg" alt="お店からのお知らせ" loading="lazy">
-                  </a>
-                </li>
-              </ul>
+                  <li class="p-top-insta__item">
+                    <a href="https://www.instagram.com/naturalfarm_kajyu/" target="_blank" rel="noopener noreferrer">
+                      <img src="./image/top/p-top-insta-03.jpg" alt="フレッシュジュースの紹介" loading="lazy">
+                    </a>
+                  </li>
+
+                  <li class="p-top-insta__item">
+                    <a href="https://www.instagram.com/naturalfarm_kajyu/" target="_blank" rel="noopener noreferrer">
+                      <img src="./image/top/p-top-insta-04.jpg" alt="営業日のお知らせ" loading="lazy">
+                    </a>
+                  </li>
+
+                  <li class="p-top-insta__item">
+                    <a href="https://www.instagram.com/naturalfarm_kajyu/" target="_blank" rel="noopener noreferrer">
+                      <img src="./image/top/p-top-insta-05.jpg" alt="お店からのお知らせ" loading="lazy">
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- リンクボタンエリア -->
+              <div class="p-top-insta__link">
+                <!-- moreリンク -->
+                <a href="https://www.instagram.com/naturalfarm_kajyu/" class="p-top-insta__button c-button-more">
+                  <span>Instagramをもっと見る</span>
+                  <span class="c-button-more__circle" aria-hidden="true">
+                    <img class="c-button-more__background" src="./image/common/icon-circle-green.svg" alt="リンクボタン">
+                    <img class="c-button-more__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="ボタンの矢印">
+                  </span>
+                </a>
+              </div>
             </div>
 
-            <!-- リンクボタンエリア -->
-            <div class="p-top-insta__link">
-              <!-- moreリンク -->
-              <a href="#" class="p-top-insta__button c-button-more">
-                <span>Instagramをもっと見る</span>
-                <span class="c-button-more__circle" aria-hidden="true">
-                  <img class="c-button-more__background" src="./image/common/icon-circle-green.svg" alt="リンクボタン">
-                  <img class="c-button-more__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="ボタンの矢印">
-                </span>
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
       <!-- アクセス -->
-      <section class="p-top-access">        
-        <div class="p-top-access__heading">
-          <h2 id="" class="p-top-access__title p-section-title">
-            Access Info
-          </h2>
-          <p id="top-access-title" class="p-top-access__title-ja p-section-title-ja">アクセス</p>
-        </div>
+      <section class="p-top-access">
+        <div class="l-inner">
+          <div class="p-top-access__inner">
+
+            <div class="p-top-access__heading">
+              <h2 id="" class="p-top-access__title p-section-title">
+                Access Info
+              </h2>
+              <p id="top-access-title" class="p-top-access__title-ja p-section-title-ja">アクセス</p>
+            </div>
+          
+            <div class="p-top-access__contents">
+
+              <div class="p-top-access__frame">
+                <span class="p-top-access__title-icon p-section-title-icon">
+                  <img src="./image/common/icon-title-access.svg" alt="タイトルアイコン">
+                </span>
+                <div class="p-top-access__map">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.6733336790835!2d131.15781959999998!3d33.587829899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3543faf6551396fb%3A0xd4cd063cb7a6ca05!2z44CSODcxLTA5MTIg56aP5bKh55yM56-J5LiK6YOh5LiK5q-b55S65ZCJ5bKh77yW77yQ77yZ!5e0!3m2!1sja!2sjp!4v1796891030967!5m2!1sja!2sjp"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+
+                <div class="p-top-access__information-zone p-top-shop-info">
+                  <div class="p-top-shop-info__inner">
+                    <p class="p-top-shop-info__name">natural farm 菓樹（かじゅ）</p>
+      
+                    <!-- 連絡先ブロック -->
+                    <address class="p-top-shop__contact">
+                      <dl class="p-top-shop__list p-top-shop__contact-list">
+                        <div class="p-top-shop__item">
+                          <dt class="p-top-shop__label">住所</dt>
+                          <dd class="p-top-shop__data">福岡県築上郡上毛町吉岡609</dd>
+                        </div>
+                        <div class="p-top-shop__item">
+                          <dt class="p-top-shop__label">TEL</dt>
+                          <dd class="p-top-shop__data p-top-shop__data--en"><a href="tel:0979722410">0979-72-2410</a></dd>
+                        </div>
+                      </dl>
+                    </address>
         
-        <div class="p-top-access__contents">
-          <div class="p-top-access__inner l-inner">
-
-            <div class="p-top-access__frame">
-
-              <span class="p-top-access__title-icon p-section-title-icon">
-                <img src="./image/top/sec-title-access.svg" alt="タイトルアイコン">
-              </span>
-              <div class="p-top-access__map">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.6733336790835!2d131.15781959999998!3d33.587829899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3543faf6551396fb%3A0xd4cd063cb7a6ca05!2z44CSODcxLTA5MTIg56aP5bKh55yM56-J5LiK6YOh5LiK5q-b55S65ZCJ5bKh77yW77yQ77yZ!5e0!3m2!1sja!2sjp!4v1796891030967!5m2!1sja!2sjp"
-                  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-
-              <div class="p-top-access__information-zone p-top-shop-info">
-                <div class="p-top-shop-info__inner">
-                  <p class="p-top-shop-info__name">natural farm 菓樹（かじゅ）</p>
-    
-                  <!-- 連絡先ブロック -->
-                  <address class="p-top-shop__contact">
-                    <dl class="p-top-shop__list p-top-shop__contact-list">
+                    <!-- 営業情報ブロック -->
+                    <dl class="p-top-shop__list p-top-shop__hours-list">
                       <div class="p-top-shop__item">
-                        <dt class="p-top-shop__label">住所</dt>
-                        <dd class="p-top-shop__data">福岡県築上郡上毛町吉岡609</dd>
+                        <dt class="p-top-shop__label">営業時間</dt>
+                        <dd class="p-top-shop__data">
+                          <span class="p-top-shop__data--en"><time datetime="11:00">11:00</time> - <time datetime="21:00">21:00</time></span>
+                          <span class="no-break">（ラストオーダー <span class="p-top-shop__data--en"><time datetime="20:00">20:00</time> </span>）</span>
+                        </dd>
                       </div>
                       <div class="p-top-shop__item">
-                        <dt class="p-top-shop__label">TEL</dt>
-                        <dd class="p-top-shop__data p-top-shop__data--en"><a href="tel:0979722410">0979-72-2410</a></dd>
+                        <dt class="p-top-shop__label">定休日</dt>
+                        <dd class="p-top-shop__data">木曜日・年末年始</dd>
                       </div>
                     </dl>
-                  </address>
-      
-                  <!-- 営業情報ブロック -->
-                  <dl class="p-top-shop__list p-top-shop__hours-list">
-                    <div class="p-top-shop__item">
-                      <dt class="p-top-shop__label">営業時間</dt>
-                      <dd class="p-top-shop__data">
-                        <span class="p-top-shop__data--en"><time datetime="11:00">11:00</time> - <time datetime="21:00">21:00</time></span>
-                        （ラストオーダー <span class="p-top-shop__data--en"><time datetime="20:00">20:00</time>  </span>）
-                      </dd>
-                    </div>
-                    <div class="p-top-shop__item">
-                      <dt class="p-top-shop__label">定休日</dt>
-                      <dd class="p-top-shop__data">木曜日・年末年始</dd>
-                    </div>
-                  </dl>
+                  </div>
                 </div>
+
               </div>
-
+              
             </div>
-
           </div>
         </div>
       </section>
@@ -585,126 +606,158 @@
 
       <!-- CTA お席の予約バナー -->
       <section class="p-top-reserve">
-        <div class="p-top-reserve__inner l-inner">
-          <div class="p-top-reserve__panel">
-
-            <h2 class="p-top-reserve__heading">
-              <img src="./image/common/icon-reserve.svg" alt="">
-              <span>お席のご予約はこちら</span>
-            </h2>
-
-            <div class="p-top-reserve__body">
-              <div class="p-top-reserve__photo">
-                  <picture>
-                    <source media="(min-width: 768px)" srcset="./image/common/cta-reserve-image-pc.jpg">
-                    <img src="./image/common/cta-reserve-image-sp.jpg" alt="菓樹の店内" loading="lazy">
-                  </picture>
+        <!-- <div class="p-top-reserve__inner"> -->
+          <div class="l-inner">
+            <div class="p-top-reserve__panel">
+  
+              <h2 class="p-top-reserve__heading">
+                <img src="./image/common/icon-reserve.svg" alt="">
+                <span>お席のご予約はこちら</span>
+              </h2>
+  
+              <div class="p-top-reserve__body">
+                <div class="p-top-reserve__photo">
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="./image/common/cta-reserve-image-pc.jpg">
+                      <img src="./image/common/cta-reserve-image-sp.jpg" alt="菓樹の店内" loading="lazy">
+                    </picture>
+                </div>
+  
+                <div class="p-top-reserve__box-column">
+  
+                  <p class="p-top-reserve__text">
+                    お席の確保がされているので、安心してご来店いただけます。
+                  </p>
+                  <div class="p-top-reserve__text-under">
+  
+                    <div class="p-top-reserve__icon-area">
+                      <div class="p-top-reserve__button-wrap">
+                        <a href="#" class="p-top-reserve__button c-button-link c-button-link--cta">
+                          <!-- <span>お席を予約する</span> -->
+                          お席を予約する
+                          <!-- <img class="c-button-link__icon" src="./image/common/icon-circle-button-arrow.svg" alt=""> -->
+                        </a>
+                      </div>
+  
+                      <p class="p-top-reserve__note">
+                        ※STORESのサイトに繋がります
+                      </p>
+                    </div>
+                    <div class="p-top-reserve__staff">
+                      <img src="./image/common/icon-reserve-staff.svg" alt="" loading="lazy">
+                    </div>
+                  </div>
+  
+                </div>
               </div>
-
-              <p class="p-top-reserve__text">
-                お席の確保がされているので、安心してご来店いただけます。
-              </p>
-
-              <div class="p-top-reserve__button-wrap">
-                <a href="#" class="p-top-reserve__button c-button-link c-button-link--cta">
-                  <span>お席を予約する</span>
-                  <!-- <img class="p-top-reserve__arrow" src="./image/common/icon-circle-button-arrow.svg" alt=""> -->
-                  <img class="c-button-link__icon" src="./image/common/icon-circle-button-arrow.svg" alt="">
-                </a>
-
-              </div>
-
-              <p class="p-top-reserve__note">
-                ※STORESのサイトに繋がります
-              </p>
-
-              <img class="p-top-reserve__staff" src="./image/common/icon-reserve-staff.svg" alt="" loading="lazy">
             </div>
-
           </div>
-        </div>
+        <!-- </div> -->
       </section>
 
-      <!-- CTA LINE登録 -->
-    <div class="p-top-line">
-    <div class="p-top-line__inner l-inner">
-      <a href="#" class="p-top-line__banner">
-
-        <!-- 3枚の写真を横につないだ背景 -->
-          <picture>
-            <source media="(min-width: 768px)" srcset="./image/common/cta-shop-image-pc.jpg">
-            <img class="p-top-line__background" src="./image/common/cta-shop-image-sp.jpg" alt="" loading="lazy">
-          </picture>
-
-        <!-- 緑の幕 -->
-        <span class="p-top-line__overlay" aria-hidden="true"></span>
-
-        <!-- 通常時の文字 -->
-        <div class="p-top-line__contents">
-          <img class="p-top-line__phone" src="./image/common/icon-phone.svg" alt="">
-          <p class="p-top-line__sub">
-            通販やお席のご予約がもっと便利に！
-          </p>
-          <p class="p-top-line__main">
-            LINE公式アカウント<br>
-            友だち募集中
-          </p>
+        <!-- CTA LINE登録 -->
+      <div class="p-top-line">
+        <div class="l-inner">
+          <div class="p-top-line__inner">
+            <a href="#" class="p-top-line__banner">
+      
+              <!-- 3枚の写真を横につないだ背景 -->
+                <picture>
+                  <source media="(min-width: 768px)" srcset="./image/common/cta-shop-image-pc.jpg">
+                  <img class="p-top-line__background" src="./image/common/cta-shop-image-sp.jpg" alt="" loading="lazy">
+                </picture>
+      
+              <!-- 緑の幕 -->
+              <span class="p-top-line__overlay" aria-hidden="true"></span>
+      
+              <!-- 通常時の文字 -->
+              <div class="p-top-line__contents">
+                <img class="p-top-line__phone" src="./image/common/icon-phone.svg" alt="">
+                <p class="p-top-line__sub">
+                  通販やお席のご予約がもっと便利に！
+                </p>
+                <p class="p-top-line__main">
+                  LINE公式アカウント<br>
+                  友だち募集中
+                </p>
+              </div>
+      
+              <!-- ホバー時の文字 -->
+              <div class="p-top-line__hover-heading" aria-hidden="true">
+                <img src="./image/common/icon-phone.svg" alt="">
+                <span>LINE公式 友だち募集中</span>
+              </div>
+      
+              <img class="p-top-line__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="">
+            </a>
+          </div>
         </div>
-
-        <!-- ホバー時の文字 -->
-        <div class="p-top-line__hover-heading" aria-hidden="true">
-          <img src="./image/common/icon-phone.svg" alt="">
-          <span>LINE公式 友だち募集中</span>
-        </div>
-
-        <img class="p-top-line__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="">
-      </a>
-    </div>
-    </div>
+      </div>
 
     </main>
 
-
     <footer class="p-footer">
       <div class="p-footer__main">
-        <div class="p-footer__inner">
-
-          <a href="./" class="p-footer__logo">
-            <img src="./image/common/logo-column-white.svg" alt="スープカレーの菓樹 トップページ" width="110" height="134">
-          </a>
-
-          <div class="p-footer__links">
-            <nav class="p-footer__nav" aria-label="フッターナビゲーション">
-              <ul class="p-footer__nav-list">
-                <li><a href="#">菓樹について</a></li>
-                <li><a href="#">メニュー</a></li>
-                <li><a href="#">会社案内</a></li>
-                <li><a href="#">お席の予約</a></li>
-                <li><a href="#">通販</a></li>
-              </ul>
-            </nav>
-
-            <a href="#" class="p-footer__instagram" aria-label="菓樹のInstagram">
-              <img src="./image/common/icon-insta-backcolor-white.svg" alt="" width="50" height="50">
+        <div class="l-inner">
+          <div class="p-footer__inner">
+  
+            <a href="./" class="p-footer__logo">
+              <img src="./image/common/logo-column-white.svg" alt="スープカレーの菓樹 トップページ" width="110" height="134">
             </a>
+  
+            <div class="p-footer__links">
+              <nav class="p-footer__nav" aria-label="フッターナビゲーション">
+                <ul class="p-footer__nav-list">
+                  <li><a href="#">菓樹について</a></li>
+                  <li><a href="#">メニュー</a></li>
+                  <li><a href="#">会社案内</a></li>
+                  <li><a href="#">お席の予約</a></li>
+                  <li><a href="https://nachurarufamu.stores.jp" target="_blank">通販</a></li>
+                  <li><a href="#">アクセス</a></li>
+                </ul>
+              </nav>
+  
+              <a href="https://www.instagram.com/naturalfarm_kajyu/" class="p-footer__instagram" aria-label="菓樹のInstagram">
+                <img src="./image/common/icon-insta-backcolor-white.svg" alt="" width="50" height="50">
+              </a>
+            </div>
+  
           </div>
 
         </div>
       </div>
 
       <div class="p-footer__bottom">
-        <div class="p-footer__bottom-inner">
-          <a href="#" class="p-footer__privacy">
-            プライバシーポリシー
-          </a>
+        <div class="l-inner">
+          <div class="p-footer__bottom-inner">
+            <a href="#" class="p-footer__privacy">
+              プライバシーポリシー
+            </a>
+  
+            <small class="p-footer__copyright">
+              © 2026 Soup Curry. All rights reserved.
+            </small>
+          </div>
 
-          <small class="p-footer__copyright">
-            © 2026 Soup Curry. All rights reserved.
-          </small>
         </div>
       </div>
     </footer>
 
+    <!-- 追従タブ -->
+    <div class="p-tab">
+      <ul class="p-tab__lists">
+        <li class="p-tab__list">
+          <a href="#" class="p-tab__button c-button-tab c-button-tab--green">
+            <span>お席を<br class="pc">予約する</span>
+          </a>
+        </li>
+        <li class="p-tab__list">
+          <a href="https://nachurarufamu.stores.jp" target="_blank" class="p-tab__button c-button-tab c-button-tab--orange">
+            <span>通販で<br class="pc">購入する</span>
+          </a>
+        </li>
+      </ul>
+    </div>
 
   </div>
 

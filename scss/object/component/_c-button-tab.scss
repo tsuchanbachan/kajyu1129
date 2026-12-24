@@ -1,0 +1,83 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.c-button-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // width: 17.5rem;
+  // height: 5.2rem;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 175 / 52;
+
+  color: #fff;
+  // font-size: 1.3rem;
+  font-size: calc(13 / 375 * 100vw);
+  font-weight: $font-bold;
+  line-height: calc(17 / 13);
+  letter-spacing: 0.02em;
+
+
+  @include mq(md) {
+    flex-direction: column;
+    row-gap: 1.5rem;
+    width: 7.8rem;
+    height: 11.8rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    writing-mode: vertical-rl;
+
+    box-sizing: border-box;
+    padding-right: 2rem;
+  }
+}
+
+// 背景
+.c-button-tab--green {
+  background: url("../image/common/tab-back-green-sp.svg") center / contain no-repeat;
+  
+  @include mq(md) {
+    background: url("../image/common/tab-back-green-pc.svg") center / contain no-repeat;
+    
+  }
+}
+.c-button-tab--orange {
+  background: url("../image/common/tab-back-orange-sp.svg") center / contain no-repeat;
+  
+  @include mq(md) {
+    background: url("../image/common/tab-back-orange-pc.svg") center / contain no-repeat;
+    
+  }
+}
+
+// 文字とアイコンを横に並べる
+.c-button-tab span {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  @include mq(md) {
+    // flex-direction: column;
+
+  }
+}
+
+// アイコン
+.c-button-tab--green span::after,
+.c-button-tab--orange span::after {
+  content: "";
+  width: 1.8rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+.c-button-tab--green span::after {
+  aspect-ratio: 1;
+  mask: url("../image/common/icon-reserve.svg") center / contain no-repeat;
+}
+.c-button-tab--orange span::after {
+  aspect-ratio: 18 / 14;
+  mask: url("../image/common/icon-shop.svg") center / contain no-repeat;
+}
+

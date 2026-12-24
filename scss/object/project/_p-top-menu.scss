@@ -20,51 +20,55 @@
   position: absolute;
   top: 50%;
   transform: translateY(-40%);
-  right: 0;
-  width: calc(329 / 375 * 100vw);
-  aspect-ratio: 329 / 519;
+  // right: 0;
+  // width: calc(329 / 375 * 100vw);
+  // aspect-ratio: 329 / 519;
   pointer-events: none;
 
   background-image: url("../image/top/p-top-menu-background-sp.svg");
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  background-position: center center;
   z-index: -1;
+
+  left: 4.6rem;
+  aspect-ratio: 783 / 519;
+  width: 78.3rem;
 
   @include mq(md) {
     // 最大サイズをカンプまでとする
-    width: min(calc(1070 / 1600 * 100vw), 107rem);
-    aspect-ratio: 1070 / 1074;
+    // width: min(calc(1070 / 1600 * 100vw), 107rem);
+    aspect-ratio: 1620 / 1074;
     background-image: url("../image/top/p-top-menu-background-pc.svg");
     transform: translateY(-43%);
+
+    // width: max(1620 / 1600 * 100%, 162rem);
+    width: max(50vw + 27rem, 162rem);
+    left: calc(50% - 27rem);
   }
 }
 
 
-// .p-top-menu {
-//   padding-block: 80px;
-//   background-image: url("../image/p-top-menu-background-pc.png");
-//   background-repeat: no-repeat;
-//   background-size: calc(1070 / 1600 * 100%) auto;
-//   background-position: right top 120px;
-// }
 // Gridの配置
 .p-top-menu__inner {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  // grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr);
   grid-template-areas:
     "title heading"
     "title text"
     "slide slide"
     "link link";
   // column-gap: 2rem;
-  column-gap: 4.5rem;
+  // column-gap: 5.5rem;
+  column-gap: calc(20 / 335 * 100%);
   row-gap: 2.4rem;
-  padding-inline: 2rem;
+  // padding-inline: 2rem;
 
   @include mq(md) {
     grid-template-columns:
       // minmax(0, 12rem) 4rem minmax(0, 1fr);
-      10rem 4rem minmax(0, 1fr);
+      8rem 4rem minmax(0, 1fr);
     grid-template-rows: auto 45.9rem auto;
 
     grid-template-areas:
@@ -74,8 +78,8 @@
     column-gap: 3rem;
     row-gap: 5.5rem;
 
-    padding-left: clamp(3rem, 10vw, 16rem);
-    padding-right: 0;
+    // padding-left: clamp(3rem, 10vw, 16rem);
+    // padding-right: 0;
   }
 }
 
@@ -96,11 +100,16 @@
   }
 }
 
+.p-top-menu__title {
+  padding-right: 1rem;
+}
+
 .p-top-menu__title-icon {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 4rem;
+  right: -.9rem;
+  top: 3.8rem;
+  width: 5rem;
+  aspect-ratio: 50 / 33;
 
   @include mq(md) {
     position: static;
@@ -118,10 +127,12 @@
   grid-area: title;
   align-self: start;
   writing-mode: vertical-rl;
-  justify-self: start;
+  justify-self: center;
 
   @include mq(md) {
     padding-top: 7.3rem;
+    letter-spacing: .4em;
+    padding-top: 7.5rem;
   }
 }
 
@@ -129,11 +140,12 @@
 .p-top-menu__text {
   grid-area: text;
   min-width: 0;
+  margin-top: 0.5rem;
 
   @include mq(md) {
     // padding-topの長さを含める
     height: 38rem + 7.9rem;
-    padding-top: 7.9rem;
+    margin-top: 6.9rem;
   }
 }
 
@@ -145,7 +157,7 @@
   @include mq(md) {
     writing-mode: vertical-rl;
     font-size: 1.6rem;
-    line-height: calc(34.2 / 16);
+    line-height: 1.9;
     letter-spacing: 0.02em
   }
 
@@ -163,14 +175,14 @@
 
   @include mq(md) {
     margin-right: 0;
-    padding-left: 13rem;
+    padding-left: 15rem;
   }
 }
 
 .p-top-menu__slide .swiper {
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .p-top-menu__slide .swiper-wrapper {
@@ -306,15 +318,14 @@
 
 .p-top-menu-card__body {
   padding-top: 0.5rem;
-  // padding-right: 1rem;
+  padding-inline: 3rem;
 
   @include mq(md) {
     padding-top: 1rem;
-    // padding-inline: 15%;
 
     margin-inline: auto;
-    width: min(100%, 44.1rem + 30px);
-    padding-inline: 15px;
+    width: min(100%, 44.1rem + 3rem);
+    padding-inline: 1.5rem;
   }
 }
 

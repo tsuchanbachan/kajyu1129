@@ -29,12 +29,12 @@
   background-image: url("../image/common/footer-wave-sp.svg");
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  top: -1px;
 
   @include mq(md) {
     aspect-ratio: 1600 / 50.36;
     background-image: url("../image/common/footer-wave-pc.svg");
     // 上端の描画の隙間を防ぐ
-    top: -1px;
   }
 }
 
@@ -51,9 +51,7 @@
 
 .p-footer__inner,
 .p-footer__bottom-inner {
-  width: 100%;
-  max-width: 1160px;
-  padding-inline: 30px;
+  padding-inline: 9rem;
   margin-inline: auto;
 }
 
@@ -73,10 +71,10 @@
 .p-footer__logo {
   display: block;
   flex-shrink: 0;
-  width: 64px;
+  width: 6.4rem;
 
   @include mq(md) {
-    width: 110px;
+    width: 11rem;
   }
 }
 
