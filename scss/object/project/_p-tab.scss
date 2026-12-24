@@ -1,0 +1,71 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-tab {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+
+  // MVが見えている間は隠す
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+
+  @include mq(md) {
+    left: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    right: -2rem; // 右端の2remを画面外に出す
+  }
+}
+
+.p-tab.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.p-tab__lists {
+  display: flex;
+  column-gap: .5rem;
+  justify-content: center;
+
+  padding-inline: .5rem;
+
+  @include mq(md) {
+    flex-direction: column;
+    row-gap: 1.5rem;
+
+    padding-inline: 0;
+  }
+}
+// 左右の余白とボタン間のすき間を先に確保して、残った幅を均等に分ける。各ボタンは最大 17.5rem
+// flex: 0 1 17.5rem は、基本は 17.5rem、幅が足りなければ縮む。min-width: 0 でli も縮める
+.p-tab__list {
+  flex: 0 1 17.5rem;
+  min-width: 0;
+
+  @include mq(md) {
+    flex: none;
+  }
+}
+
+.p-tab__button {
+  @include mq(md) {
+    transition: transform .3s ease;
+  }
+  @media (any-hover: hover) {
+    &:hover {
+      transform: translateX(-2rem);
+    }
+  }
+}
+
+.p-tab__button.focus-visible {
+  @include mq(md) {
+    transform: translateX(-2rem);
+  }
+}

@@ -9,42 +9,17 @@ html {
   -webkit-text-size-adjust: 100%;
   word-break: break-all;
   scroll-behavior: smooth;
+
   // font-size: 10px;
-
-  // コンテンツ幅880+padding30×2
-  // @media (min-width: 940px) {
-  //   font-size: 10px;
-  // }
-  // @media (min-width: 768px) and (max-width: 939px) {
-  //   font-size: calc(10 / 940 * 100vw);
-  // }
+  font-size: 62.5%;
+  // 画面767px以下の場合（ソリッド）
   // @media (max-width: 767px) {
-  //   font-size: 10px;
+  //   font-size: vw(10, 375);
   // }
-  // @media (max-width: 375px) {
-  //   font-size: calc(10 / 375 * 100vw);
-  // }
-
-
-  font-size: calc(10 / 375 * 100vw);
-  @media (min-width: 375px) {
-    font-size: 10px;
+  // 画面768〜1340（1280+30*2）の場合
+  @media (min-width: 768px) and (max-width: 1340px) {
+    font-size: vw(10, 1340);
   }
-  @media (min-width: 768px) {
-    font-size: calc(10 / 940 * 100vw);
-  }
-  @media (min-width: 940px) {
-    font-size: 10px;
-  }
-
-//   font-size: 10px;
-//   @media(min-width: 768px) and (max-width: 940px) {
-//     // 1280+30*2=1340
-//     font-size: vw(10, 1340);
-//   }
-//   @include mq(md) {
-//     font-size: vw(10, 375);
-//   }
 }
 
 body {
@@ -59,7 +34,7 @@ body {
   background-color: $color-back-basic;
 
   @include mq(md) {
-    font-size: 2rem;
+    // font-size: 2rem;
   }
 }
 
@@ -82,13 +57,4 @@ img {
   height: auto;
   display: block;
 }
-
-// section {
-//   padding-inline: 30px;
-//   scroll-margin-top: $header-height;
-
-//   @include mq(sp) {
-//     scroll-margin-top: $header-height-sp;
-//   }
-// }
 

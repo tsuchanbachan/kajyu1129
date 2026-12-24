@@ -5,7 +5,6 @@
   padding-top: 3rem;
   padding-bottom: 5rem;
 
-
   @include mq(md) {
     padding-top: 4rem;
     padding-bottom: 18.8rem;
@@ -14,8 +13,8 @@
 
 // CTA LINE友達募集中
 .p-top-line__inner {
-  max-width: 1160px;
-  // max-width: 1100px;
+  max-width: 110rem;
+  margin-inline: auto;
 }
 
 .p-top-line__banner {
@@ -26,19 +25,19 @@
   isolation: isolate;
   display: block;
   width: 100%;
-  max-width: 335px;
-  height: 125px;
+  // max-width: 33.5rem;
+  height: 12.5rem;
   margin-inline: auto;
   overflow: hidden;
   border-radius: 6px;
   color: #fff;
   text-decoration: none;
+  max-width: 110rem;
 
   @include mq(md) {
     --photo-width: calc(368 / 1100 * 100%);
 
-    max-width: 1100px;
-    height: 300px;
+    height: 30rem;
     border-radius: 10px;
   }
 }
@@ -78,7 +77,7 @@
   justify-content: center;
   height: 100%;
   margin-left: var(--photo-width);
-  padding: 12px 8px;
+  padding: 1.2rem 0.5rem;
   text-align: center;
   transition: opacity 0.4s ease;
 }
@@ -86,26 +85,27 @@
 .p-top-line__phone {
   display: block;
   flex-shrink: 0;
-  width: 18px;
-  height: 30px;
+  width: 1.8rem;
+  aspect-ratio: 18 / 30;
   object-fit: contain;
 
   @include mq(md) {
-    width: 40px;
-    height: 67px;
+    width: 4rem;
+    aspect-ratio: 40 / 67;
   }
 }
 
 .p-top-line__sub {
-  margin-top: 8px;
-  font-size: 10px;
-  line-height: 1.6;
+  margin-top: .8rem;
+  font-size: 1rem;
+  line-height: calc(16 / 10);
   letter-spacing: 0.03em;
+  white-space: nowrap;
 
   @include mq(md) {
-    margin-top: 16px;
-    font-size: 16px;
-    line-height: 1.8;
+    margin-top: 2rem;
+    font-size: 1.6rem;
+    line-height: calc(29 / 16);
   }
 }
 

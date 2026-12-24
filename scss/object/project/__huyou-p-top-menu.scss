@@ -2,7 +2,7 @@
 @use '../../global' as *;
 
 .p-top-menu {
-  padding-block: 80px;
+  padding-block: 5.5rem 8rem;
   background-image: url("../image/top/p-top-menu-background-pc.png");
   background-repeat: no-repeat;
   background-size: calc(1070 / 1600 * 100%) auto;
@@ -32,7 +32,11 @@
 }
 
 .p-top-menu__title {
+  margin-top: 1rem;
 
+  @include mq(md) {
+    margin-top: 0;
+  }
 }
 
 .p-top-menu__title-icon {
@@ -126,3 +130,4 @@
     right: 16rem;
   }
 }
+

@@ -16,9 +16,12 @@
 }
 
 .p-section-title-ja--vertical {
+  line-height: 1.05;
+  letter-spacing: 0.55em;
 
+
+  
   @include mq(md) {
-    line-height: 1.05;
-    letter-spacing: 0.4em;
+    // letter-spacing: 0.4em;
   }
 }

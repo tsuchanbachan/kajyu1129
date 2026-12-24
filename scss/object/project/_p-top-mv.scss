@@ -112,6 +112,7 @@
 
   transform: rotate(5deg);
   transform-origin: center;
+  z-index: 998;
 
   @include mq(md) {
     position: absolute;
@@ -123,7 +124,6 @@
     font-size: clamp(1.6rem, 38 / 1600 * 100vw, 3.8rem);
     transform: rotate(-7deg);
 
-    z-index: 9999;
   }
 }
 
@@ -196,9 +196,12 @@
   @include mq(md) {
     margin-top: 3.85rem;
     flex-direction: row;
-    flex-column: 3rem;
+    gap: 3rem;
   }
 }
+
 .p-top-mv__contents-link-wrap {
-  margin-inline: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }

@@ -126,3 +126,8 @@ $mediaqueries: (
     }
   }
 }
+
+// 対象を改行させない
+.no-break {
+  white-space: nowrap;
+}

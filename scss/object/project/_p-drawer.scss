@@ -1,0 +1,259 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-drawer {
+  background-color: $color-green;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  // top: 0; right: 0; bottom: 0; left: 0; を一括指定
+  inset: 0;
+  visibility: hidden;
+  z-index: 999;
+
+
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+
+  // ドロワー内スクロール
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+
+  @include mq(md) {
+    width: 60rem;
+    left: auto;
+  }
+}
+
+
+// 開いた状態（JSで .is-active を付与、または :checked 等）
+.p-header__overlay.is-active,
+.p-drawer.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.p-drawer.is-active {
+  transform: translateX(0);
+}
+
+// ドロワーメニュー開いている時は、背後のページのスクロールを止める
+body.is-drawer-open {
+  overflow: hidden;
+}
+
+.p-drawer__inner {
+  padding: 9.6rem 2rem 2rem;
+  height: 100%;
+
+  @include mq(md) {
+    padding: 16.6rem 5rem 5rem;
+  }
+}
+
+.p-drawer__contents {
+  background-color: #fff;
+  padding: 3rem 2.45rem;
+  border-radius: 5px;
+
+  @include mq(md) {
+    border-radius: 10px;
+    padding: 6rem 5rem;
+  }
+}
+
+.p-drawer__contents ul {}
+
+.p-drawer__list {
+  border-bottom: 1px dashed $color-beige-thin;
+  font-size: 1.4rem;
+  font-weight: $font-bold;
+  line-height: calc(25 / 14);
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    font-size: 1.7rem;
+    line-height: calc(31 / 17);
+    
+  }
+}
+
+.p-drawer__list a {
+  position: relative;
+  display: block;
+  padding-inline: 4.4rem;
+  padding-block: 2rem;
+
+  transition: opacity .4s;
+
+  @include mq(md) {
+    padding-inline: 5rem;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+
+    }
+  }
+}
+
+// ------------------------
+// ドロワーメニュー 左のアイコン
+.p-drawer__list a::before {
+  content: '';
+  position: absolute;
+  width: 3.4rem;
+  /* トリミングなし */
+  background-size: contain;
+  /* 中央に配置 */
+  background-position: center center;
+  /* 繰り返さない */
+  background-repeat: no-repeat;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+
+  @include mq(md) {
+    width: 4rem;
+  }
+}
+
+.p-drawer__list--about a::before {
+  background-image: url("../image/common/icon-title-hand.svg");
+  aspect-ratio: 34 / 28;
+}
+.p-drawer__list--menu a::before {
+  background-image: url("../image/common/icon-title-menu.svg");
+  aspect-ratio: 34 / 28;
+}
+.p-drawer__list--company a::before {
+  background-image: url("../image/common/icon-title-company.svg");
+  aspect-ratio: 34 / 28;
+}
+.p-drawer__list--access a::before {
+  background-image: url("../image/common/icon-title-access.svg");
+  aspect-ratio: 34 / 28;
+}
+
+// -----------------
+// ドロワーメニュー 右の矢印
+.p-drawer__list a::after {
+  content: '';
+  position: absolute;
+  width: 1.8rem;
+  /* トリミングなし */
+  background-size: contain;
+  /* 中央に配置 */
+  background-position: center center;
+  /* 繰り返さない */
+  background-repeat: no-repeat;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background-image: url("../image/common/icon-drawer-arrow.svg");
+  aspect-ratio: 18 / 11;
+}
+
+// LINE
+.p-drawer__line {
+  margin-top: 3rem;
+
+  @include mq(md) {
+    margin-top: 4rem;
+  }
+}
+
+.p-drawer__line a {
+  position: relative;
+  display: block;
+  padding-inline: 5rem 1.2rem;
+  // padding-block: 2rem;
+  color: $color-green;
+  font-size: 1.4rem;
+  font-weight: $font-bold;
+  line-height: calc(25 / 14);
+  letter-spacing: 0.03em;
+
+  transition: opacity .4s;
+
+  @include mq(md) {
+    font-size: 1.6rem;
+    line-height: calc(29 / 16);
+    padding-inline: 7.6rem 1.2rem;
+
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+// LINE 左アイコン
+.p-drawer__line a::before {
+  content: '';
+  position: absolute;
+  width: 3rem;
+  /* トリミングなし */
+  background-size: contain;
+  /* 中央に配置 */
+  background-position: center center;
+  /* 繰り返さない */
+  background-repeat: no-repeat;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  background-image: url("../image/common/icon-line.svg");
+  aspect-ratio: 30 / 30;
+}
+// LINE右リンクマーク
+.p-drawer__line a::after {
+  content: '';
+  position: absolute;
+  width: 1.6rem;
+  /* トリミングなし */
+  background-size: contain;
+  /* 中央に配置 */
+  background-position: center center;
+  /* 繰り返さない */
+  background-repeat: no-repeat;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  background-image: url("../image/common/icon-link.svg");
+  aspect-ratio: 16 / 16;
+
+  @include mq(md) {
+    width: 2rem;
+    right: 6.5rem;
+  }
+}
+
+.p-drawer__buttons {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+  margin-top: 3rem;
+  align-items: center;
+
+  @include mq(md) {
+    row-gap: 3rem;
+    margin-top: 6rem;
+
+  }
+}
+
+.p-drawer__foot {
+  margin-top: 2.5rem;
+
+  @include mq(md) {
+    margin-top: 16.4rem;
+  }
+}
+
+.p-drawer__foot {
+
+}
