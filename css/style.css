@@ -1149,6 +1149,37 @@ meter {
      object-fit: cover;
 }
 
+.p-cta-shop {
+  width: 100%;
+  padding-block: 0 4rem;
+}
+@media (min-width: 768px) {
+  .p-cta-shop {
+    padding-block: 10rem 15rem;
+  }
+}
+
+.p-cta-shop a {
+  -webkit-transition: opacity 0.4s;
+  transition: opacity 0.4s;
+}
+@media (any-hover: hover) {
+  .p-cta-shop a:hover {
+    opacity: 0.7;
+  }
+}
+
+.p-cta-shop__inner img {
+  aspect-ratio: 335/110;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (min-width: 768px) {
+  .p-cta-shop__inner img {
+    aspect-ratio: 1280/320;
+  }
+}
+
 .p-drawer {
   background-color: #00723c;
   width: 100%;
@@ -4415,47 +4446,16 @@ body.is-drawer-open .p-header {
   }
 }
 
-.p-top-shop {
-  width: 100%;
-  padding-block: 0 4rem;
-}
-@media (min-width: 768px) {
-  .p-top-shop {
-    padding-block: 10rem 15rem;
-  }
-}
-
-.p-top-shop a {
-  -webkit-transition: opacity 0.4s;
-  transition: opacity 0.4s;
-}
-@media (any-hover: hover) {
-  .p-top-shop a:hover {
-    opacity: 0.7;
-  }
-}
-
-.p-top-shop__inner img {
-  aspect-ratio: 335/110;
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-@media (min-width: 768px) {
-  .p-top-shop__inner img {
-    aspect-ratio: 1280/320;
-  }
-}
-
-.p-top-shop__contact {
+.p-top-shop-info__contact {
   margin-top: 1.5rem;
 }
 @media (min-width: 768px) {
-  .p-top-shop__contact {
+  .p-top-shop-info__contact {
     margin-top: 4rem;
   }
 }
 
-.p-top-shop__item {
+.p-top-shop-info__item {
   font-size: 1.4rem;
   line-height: 1.8;
   letter-spacing: 0.03em;
@@ -4471,7 +4471,7 @@ body.is-drawer-open .p-header {
   border-bottom: solid 1px #CFC5B5;
 }
 @media (min-width: 768px) {
-  .p-top-shop__item {
+  .p-top-shop-info__item {
     font-size: 1.6rem;
     border-bottom: none;
     -webkit-box-orient: horizontal;
@@ -4483,23 +4483,23 @@ body.is-drawer-open .p-header {
   }
 }
 
-.p-top-shop__label {
+.p-top-shop-info__label {
   font-weight: 700;
 }
 @media (min-width: 768px) {
-  .p-top-shop__label {
+  .p-top-shop-info__label {
     width: 8.9rem;
     border-right: solid 1px #CFC5B5;
   }
 }
 
 @media (min-width: 768px) {
-  .p-top-shop__data {
+  .p-top-shop-info__data {
     padding-left: 2rem;
   }
 }
 
-.p-top-shop__data--en {
+.p-top-shop-info__data--en {
   font-family: "Quicksand", sans-serif;
 }
 
@@ -4766,6 +4766,13 @@ body.is-drawer-open .p-header {
 @media (min-width: 768px) {
   .p-top {
     margin-top: 11.6rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .p-top__net-shop {
+    padding-top: 10rem;
+    padding-bottom: 15rem;
   }
 }
 
