@@ -1,28 +1,19 @@
 @use "../../global" as *;
 @use "sass:math";
 
-.p-top-reserve {
-  // 上にはみ出すリボンのスペース
-  // padding-top: 3.2rem;
-  margin-top: 3.9rem;
-  margin-bottom: 3rem;
+// .p-top-reserve {
+.p-cta-reserve {
 
-  @include mq(md) {
-    // padding-top: 4.5rem;
-    // padding-top: 10.7rem;
-    margin-top: 6.3rem;
-    margin-bottom: 4rem;
-  }
 }
 
-.p-top-reserve__inner {
+.p-cta-reserve__inner {
   padding-inline: calc(20 / 375 * 100%);
 
   max-width: 110rem;
   margin-inline: auto;
 }
 
-.p-top-reserve__panel {
+.p-cta-reserve__panel {
   // position: relative;
   // padding: 6rem 1.2rem 2rem;
 
@@ -38,7 +29,7 @@
 }
 
 // リボンと見出し
-.p-top-reserve__heading {
+.p-cta-reserve__heading {
   // position: absolute;
   position: relative;
   // top: -28px;
@@ -86,7 +77,7 @@
   }
 }
 
-.p-top-reserve__heading img {
+.p-cta-reserve__heading img {
   flex-shrink: 0;
   // width: 2.2rem;
   width: min(2rem, 20 * 375 * 100vw);
@@ -97,7 +88,7 @@
   }
 }
 
-.p-top-reserve__body {
+.p-cta-reserve__body {
   display: flex;
   flex-direction: column;
 
@@ -116,7 +107,7 @@
   }
 }
 
-.p-top-reserve__photo {
+.p-cta-reserve__photo {
   width: 100%;
   aspect-ratio: 305 / 140;
   
@@ -127,7 +118,7 @@
 
 }
 
-.p-top-reserve__photo img {
+.p-cta-reserve__photo img {
   display: block;
   width: 100%;
   height: 100%;
@@ -152,10 +143,10 @@
 //   }
 // }
 
-.p-top-reserve__box-column {
+.p-cta-reserve__box-column {
   flex: 1;
 }
-.p-top-reserve__text {
+.p-cta-reserve__text {
   font-size: 1.4rem;
   font-weight: $font-medium;
   line-height: 1.6;
@@ -169,7 +160,7 @@
   }
 }
 
-.p-top-reserve__text-under {
+.p-cta-reserve__text-under {
   display: flex;
   flex-direction: column;
   
@@ -183,14 +174,14 @@
 
 }
 
-.p-top-reserve__icon-area {
+.p-cta-reserve__icon-area {
   @include mq(md) {
     align-self: flex-end;
     flex: 1;
   }
 }
 
-.p-top-reserve__button-wrap {
+.p-cta-reserve__button-wrap {
   // width: 100%;
   // min-height: 58px;
   margin-top: 2.4rem;
@@ -204,17 +195,17 @@
     justify-content: normal;
   }
 }
-.p-top-reserve .p-top-reserve__button {
+.p-cta-reserve .p-cta-reserve__button {
 
 }
 
-.p-top-reserve__arrow {
+.p-cta-reserve__arrow {
   width: 24px;
   height: auto;
   aspect-ratio: auto;
 }
 
-.p-top-reserve__note {
+.p-cta-reserve__note {
   grid-area: note;
   text-align: center;
   font-size: 12px;
@@ -230,7 +221,7 @@
 }
 
 // PCだけ表示するスタッフのイラスト
-.p-top-reserve__staff {
+.p-cta-reserve__staff {
   display: none;
 
   @include mq(md) {
@@ -241,7 +232,7 @@
   }
 }
 
-.p-top-reserve__staff img {
+.p-cta-reserve__staff img {
   aspect-ratio: 70 / 200;
   object-fit: cover;
 }

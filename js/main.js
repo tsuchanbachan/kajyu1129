@@ -9,7 +9,7 @@ $("#js-hamburger").click(function () {
 });
 
 /* リンクのクリックでもメニューを閉じる */
-$(".p-drawer__body a, #js-overlay").click(function () {2400
+$(".p-drawer__body a, #js-overlay").click(function () {
 
   const $hamburger = $("#js-hamburger");
 
@@ -18,61 +18,96 @@ $(".p-drawer__body a, #js-overlay").click(function () {2400
   }
 });
 
+// -----------------------------
 // 追従タブのボタン
-const topMv = document.querySelector(".p-top-mv");
+const triggerArea = document.querySelector(".p-top-mv") || document.querySelector(".p-page-fv");
 const fixedTab = document.querySelector(".p-tab");
+const footer = document.querySelector(".p-footer");
 
-if (topMv && fixedTab) {
-  const observer = new IntersectionObserver(([entry]) => {
-    const hasPassedMv =
-      !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+if (triggerArea && fixedTab) {
+  let hasPassedMv = false;
+  let isFooterVisible = false;
 
-    fixedTab.classList.toggle("is-visible", hasPassedMv);
+  // SP判定
+  const spMedia = window.matchMedia("(max-width: 767px)");
+
+  // 追従タブの表示・非表示
+  const updateTab = () => {
+    fixedTab.classList.toggle(
+      "is-visible",
+      hasPassedMv && (!spMedia.matches || !isFooterVisible)
+    );
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+
+      // MVの通過判定
+      if (entry.target === triggerArea) {
+        hasPassedMv =
+          !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      }
+
+      // フッターの表示判定
+      if (entry.target === footer) {
+        isFooterVisible = entry.isIntersecting;
+      }
+    });
+
+    updateTab();
   });
 
-  observer.observe(topMv);
+  observer.observe(triggerArea);
+
+  if (footer) {
+    observer.observe(footer);
+  }
+
+  // SP・PCの切り替え時にも再判定
+  spMedia.addEventListener("change", updateTab);
 }
 
 // トップページのメニュースライダー（swiper）
 // -----------------------------------
 const menuSlide = document.querySelector('.p-top-menu__slide');
 
-// const swiper = new Swiper('.swiper', {
-const menuSwiper = new Swiper(menuSlide.querySelector('.swiper'), {
-  // スライドの表示枚数
-  slidesPerView: "auto",
-  spaceBetween: 20,
-  breakpoints: {
-    // スライドの表示　768px以上の場合
-    768: {
-      // slidesPerView: 1.5,
-      spaceBetween: 40,
+if (document.querySelector(".p-top-mv") && menuSlide) {
+  const menuSwiper = new Swiper(menuSlide.querySelector('.swiper'), {
+    // スライドの表示枚数
+    slidesPerView: "auto",
+    spaceBetween: 20,
+    breakpoints: {
+      // スライドの表示　768px以上の場合
+      768: {
+        // slidesPerView: 1.5,
+        spaceBetween: 40,
+      },
     },
-  },
 
-  loop: true,
+    loop: true,
 
-  // ページネーション（枚数表示）
-  pagination: {
-    el: menuSlide.querySelector(".swiper-pagination"),
-    type: "fraction", // 枚数表示
-  },
+    // ページネーション（枚数表示）
+    pagination: {
+      el: menuSlide.querySelector(".swiper-pagination"),
+      type: "fraction", // 枚数表示
+    },
 
-  // 前後の矢印
-  navigation: {
-    prevEl: menuSlide.querySelector(".p-top-menu__prev"),
-    nextEl: menuSlide.querySelector(".p-top-menu__next"),
-    // Swiper 12系のデフォルトSVGを追加しない
-    addIcons: false,
-  },
-});
+    // 前後の矢印
+    navigation: {
+      prevEl: menuSlide.querySelector(".p-top-menu__prev"),
+      nextEl: menuSlide.querySelector(".p-top-menu__next"),
+      // Swiper 12系のデフォルトSVGを追加しない
+      addIcons: false,
+    },
+  });
+}
 
 
 // トップページ下部の流れるスライダー写真
 // --------------------------------
 const photoSlider = document.querySelector('.p-top-slider__swiper');
 
-if (photoSlider) {
+if (document.querySelector(".p-top-mv") && photoSlider) {
   const photoWrapper = photoSlider.querySelector('.swiper-wrapper');
   const originalSlides = [...photoWrapper.children];
 
@@ -108,3 +143,51 @@ if (photoSlider) {
   });
 }
 
+
+// 下層aboutページお店の様子：写真ギャラリー
+// --------------------------------
+const photosSlider = document.querySelector("#js-about-photos-swiper");
+const photosMain = document.querySelector("#js-about-photos-main");
+const photosMainPc = document.querySelector("#js-about-photos-main-pc");
+
+if (photosSlider && photosMain && photosMainPc) {
+
+  // サムネイルスライダー
+  const photosSwiper = new Swiper(photosSlider, {
+    slidesPerView: "auto",
+    spaceBetween: 8,
+    grabCursor: true,
+    loop: true,
+    centeredSlides: false,
+
+    breakpoints: {
+      768: {
+        spaceBetween: 16,
+        centeredSlides: true,
+      },
+    },
+  });
+
+  // サムネイルクリック時の画像切り替え
+  const photosButtons = photosSlider.querySelectorAll(
+    ".p-page-about-photos__button"
+  );
+
+  photosButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const img = button.querySelector("img");
+
+      // メイン画像の切り替え
+      photosMainPc.srcset = button.dataset.pc;
+      photosMain.src = button.dataset.sp;
+      photosMain.alt = img.alt;
+
+      // 選択状態の更新
+      photosButtons.forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      button.setAttribute("aria-pressed", "true");
+    });
+  });
+}

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スープカレーの菓樹</title>
+  <meta name="description" content="スープカレーの菓樹の公式サイトです">
+  <!-- noindex -->
+  <meta name="robots" content="noindex">
+  <!-- favicon -->
+  <link rel="icon" href="./favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./favicon/apple-touch-icon.png">
+  <!-- google font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Quicksand:wght@300..700&family=RocknRoll+One&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <!-- css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div id="container">
+
+    <!-- ヘッダー -->
+    <header class="p-header">
+
+      <div class="p-header__inner">
+        <div class="p-header__logo">
+          <a href="./index.html">
+              <img src="./image/common/logo-row.svg" alt="スープカレーの菓樹">
+          </a>
+        </div>
+        <!-- ハンバーガーボタン -->
+        <button class="p-header__hamburger c-hamburger" id="js-hamburger">
+          MENU
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- 背景のオーバーレイ -->
+      <div class="p-header__overlay" id="js-overlay" aria-hidden="true"></div>
+
+      <!-- ナビゲーション -->
+      <div class="p-header__drawer p-drawer" id="js-drawer" aria-label="ヘッダーナビゲーション">
+        <div class="p-drawer__inner">
+          <div class="p-drawer__contents">
+            <div class="p-drawer__body">
+              <nav>
+                <ul>
+                  <li class="p-drawer__list p-drawer__list--about">
+                    <a href="./page-about.html">菓樹について</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--menu">
+                    <a href="#">メニュー</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--company">
+                    <a href="#">会社概要</a>
+                  </li>
+                  <li class="p-drawer__list p-drawer__list--access">
+                    <a href="#">アクセス</a>
+                  </li>
+  
+                </ul>
+              </nav>
+
+              <div class="p-drawer__line">
+                <a href="">LINE公式アカウント友達募集中</a>
+              </div>
+              
+              <div class="p-drawer__buttons">
+                <a class="p-drawer__button c-button-link c-button-link--green" href="#">
+                  <span>お席を予約する</span>
+                </a>
+                <a class="p-drawer__button c-button-link c-button-link--orange" href="https://nachurarufamu.stores.jp" target="_blank">
+                  <span>通販で購入する</span>
+                </a>
+              </div>
+
+            </div>
+            <div class="p-drawer__foot">
+              <dl>
+                <dt>営業時間</dt>
+                <dd>
+                  <time datetime="11:00">11:00</time> - <time datetime="21:00"></time>
+                  <span class="no-break">（ラストオーダー <time datetime="20:00">20:00</time>）</span>
+                </dd>
+              </dl>
+              <dl>
+                <dt>定休日</dt>
+                <dd>木曜日・年末年始</dd>
+              </dl>
+            </div>
+            
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="main p-page-about">
+
+      <!-- 下層fv -->
+      <div class="p-page-about__fv p-page-fv">
+        <div class="p-page-fv__inner">
+
+          <h1 class="p-page-fv__title">
+            <span class="p-page-fv__title-en">About</span>
+            <span class="p-page-fv__title-ja">
+              菓樹について
+              <img src="./image/common/icon-title-hand.svg" alt="">
+            </span>
+          </h1>
+
+          <div class="p-page-fv__image">
+            <img src="./image/about/about-fv.png" alt="スープカレーの菓樹の外観">
+          </div>
+        </div>
+      </div>
+
+      <!-- パンくずリスト -->
+      <nav class="p-page-about__breadcrumb p-breadcrumb" aria-label="パンくずリスト">
+        <div class="p-breadcrumb__inner l-inner">
+          <ol class="p-breadcrumb__lists">
+            <li class="p-breadcrumb__list">
+              <a href="./index.html">
+                <img src="./image/common/icon-bread-home.svg" alt="トップページ">
+              </a>
+            </li>
+            <li class="p-breadcrumb__list" aria-current="page">
+              菓樹について
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+
+
+      <!-- ごあいさつ -->
+      <section class="p-page-about__message p-page-about-message">
+        <div class="p-page-about-message__inner">
+          <div class="p-page-about-message__contents">
+
+            <h2 class="p-page-about-message__title c-section-title">
+              <span class="c-section-title__en">Message</span>
+              <span class="c-section-title__ja">ごあいさつ</span>
+            </h2>
+        
+            <div class="p-page-about-message__image">
+              <picture>
+                <source media="(min-width: 768px)" srcset="./image/about/about-greeting-all-pc.png">
+                <img src="./image/about/about-greeting-all-sp.png" alt="菓樹の看板と店主">
+              </picture>
+            </div>
+        
+            <div class="p-page-about-message__text">
+              <p>この度は、私たちのホームページをご覧いただき、誠にありがとうございます。</p>
+        
+              <p>おかげさまで、私たちはこの場所でお店を始めて20年を迎えることが出来ました。</p>
+        
+              <p>この20年、何度も足を運んでくださる方、<br class="pc">ご家族やご友人を連れて来てくださる方、<br class="pc">初めて訪れて「また来たい」と言ってくださる方。</p>
+        
+              <p>たくさんのお客様との出会いに支えていただきながら、<br class="pc">今日まで歩んでくることができました。</p>
+        
+              <p>これまで積み重ねてきた経験を大切にしながら、<br class="pc">味へのこだわり、新しい事への挑戦を忘れず、これからも皆さまの記憶に残るスープカレーをつくり続けていきます。</p>
+        
+              <p>今後とも変わらぬご愛顧を賜りますよう、よろしくお願い申し上げます。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- あゆみ -->
+      <section class="p-page-about__history p-page-about-history">
+        <div class="l-inner">
+          <div class="p-page-about-history__inner">
+
+            <h2 class="p-page-about-history__title c-section-title">
+              <span class="c-section-title__en">History</span>
+              <span class="c-section-title__ja">菓樹のあゆみ</span>
+            </h2>
+
+            <ol class="p-page-about-history__lists">
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2005">2005</time>
+                <p class="p-page-about-history__text">
+                  ケーキ店オープン　<br class="sp">同時に苺ハウスを建てる
+                </p>
+              </li>
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2009">2009</time>
+                <p class="p-page-about-history__text">
+                  スープカレー店オープン
+                </p>
+              </li>
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2019">2019</time>
+                <p class="p-page-about-history__text">
+                  兄が独立し、<br class="sp">KAJU薬院店（福岡市）<span class="no-break">オープン</span>
+                </p>
+              </li>
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2022">2022</time>
+                <p class="p-page-about-history__text">
+                  法人化、事業承継
+                </p>
+              </li>
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2023">2023</time>
+                <p class="p-page-about-history__text">
+                  冷凍スープカレーを<span class="no-break">自販機で販売開始</span>
+                </p>
+              </li>
+
+              <li class="p-page-about-history__list">
+                <time class="p-page-about-history__year" datetime="2026">2026</time>
+                <p class="p-page-about-history__text">
+                  ケーキショップを閉店し、<br class="sp">オンラインショップを<span class="no-break">オープン</span>
+                </p>
+              </li>
+
+            </ol>
+
+            <div class="p-page-about-history__image p-page-about-history__image--first">
+              <picture>
+                <source media="(min-width: 768px)" srcset="./image/about/about-history-01-pc.png">
+                <img src="./image/about/about-history-01-sp.png" alt="">
+              </picture>
+            </div>
+
+            <div class="p-page-about-history__image p-page-about-history__image--second">
+              <picture>
+                <source media="(min-width: 768px)" srcset="./image/about/about-history-02-pc.png">
+                <img src="./image/about/about-history-02-sp.png" alt="">
+              </picture>
+            </div>
+
+            <div class="p-page-about-history__image p-page-about-history__image--third">
+              <picture>
+                <source media="(min-width: 768px)" srcset="./image/about/about-history-03-pc.png">
+                <img src="./image/about/about-history-03-sp.png" alt="">
+              </picture>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 大切にしていること -->
+      <section class="p-page-about__philosophy p-page-about-philosophy">
+        <div class="l-inner">
+          <div class="p-page-about-philosophy__inner">
+      
+            <div class="p-page-about-philosophy__body">
+      
+              <h2 class="p-page-about-philosophy__title c-section-title">
+                <span class="c-section-title__en">Philosophy</span>
+                <span class="c-section-title__ja">菓樹が大切にしていること</span>
+              </h2>
+      
+              <div class="p-page-about-philosophy__contents">
+
+                <p class="p-page-about-philosophy__lead">
+                  食を通じて、笑顔と感動を届ける!!
+                </p>
+        
+                <div class="p-page-about-philosophy__text">
+                  <p>私たちが目指しているのは、何度食べても「また食べたい」と思っていただけること。<br>食べた瞬間の「おいしい」だけではなく、ふわっと立ち上るスパイスの香りや、熱々の石鍋から広がる湯気、ゴロゴロと入った大きくカットした野菜の食感まで、ひと皿を楽しんでいただけるスープカレーをお届けしたいと考えています。</p>
+                  <p>そして、お料理はもちろん、お店で過ごす時間も心地よいものでありたい。</p>
+                  <p>そんな一つひとつの「おいしい」「楽しい」が、笑顔につながっていく。<br>それが、私たちが大切にしていることです。</p>
+                  <p>「美味しかった、また食べたい」<br>そして、ふとした瞬間に「あのお店のスープカレーが食べたい」<br>と思っていただける一杯を目指します。</p>
+                </div>
+              </div>
+            </div>
+      
+          </div>
+        </div>
+      </section>
+
+      <!-- 石鍋スープカレー -->
+      <section class="p-page-about__curry p-page-about-curry">
+        <div class="l-inner">
+          <div class="p-page-about-curry__inner">
+      
+            <h2 class="p-page-about-curry__title c-section-title">
+              <span class="c-section-title__en">Soup curry</span>
+              <span class="c-section-title__ja">菓樹の石鍋スープカレー</span>
+            </h2>
+
+            <div class="p-page-about-curry__contents">
+              <!-- スパイスについて -->
+              <div class="p-page-about-curry__intro">
+        
+                <div class="p-page-about-curry__image">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="./image/about/about-curry-main-pc.png">
+                    <img src="./image/about/about-curry-main-sp.png" alt="スープカレーと使用しているスパイスや野菜">
+                  </picture>
+                </div>
+        
+                <div class="p-page-about-curry__intro-contents">
+        
+                  <h3 class="p-page-about-curry__lead">
+                    20種類以上のスパイスを、<br class="sp">独自のバランスで
+                  </h3>
+        
+                  <div class="p-page-about-curry__text">
+                    <p>菓樹のスープカレーには、20種類以上のスパイスを独自にブレンドしています。</p>
+                    <p>爽やかな香りのカルダモン、ほのかな苦みと独特の香りをもつフェヌグリーク、<br class="pc">甘く爽やかな香りのフェンネルなどなど！</p>
+                    <p>一つひとつのスパイスには、それぞれ違った香りや個性があります。<br>だからこそ、ただ数多くのスパイスを使うのではなく、<br class="pc">それぞれの持ち味を引き出しながら、香り・旨み・コクのバランスを大切にしています。<br>口に入れた瞬間だけではなく、食べ進めるほどに広がる奥深い香り。<br>「味」だけでなく、「香りで記憶に残る」。<br>それが、私たちが長年大切にしてきたスープカレーです。</p>
+                    <p>また、菓樹のスープカレーはどれも辛めですが、より辛いものをお好みの方は<br class="pc">テーブルにある「ガラムマサラ」「ミックスペッパー」を少量ずつ足して辛さの調整をしてみてくださいね。</p>
+                  </div>
+        
+                </div>
+              </div>
+        
+              <!-- 石鍋・野菜へのこだわり -->
+              <ul class="p-page-about-curry__cards">
+        
+                <li class="p-page-about-curry__card">
+                  <div class="p-page-about-curry__card-image">
+                      <picture>
+                        <source media="(min-width: 768px)" srcset="./image/about/about-curry-stone-pc.jpg">
+                        <img src="./image/about/about-curry-stone-sp.jpg" alt="熱々の石鍋に入ったスープカレー">
+                      </picture>
+                  </div>
+        
+                  <div class="p-page-about-curry__card-contents">
+                    <h3 class="p-page-about-curry__card-title">
+                      熱々の石鍋で、最後の一口まで。
+                    </h3>
+        
+                    <div class="p-page-about-curry__card-text">
+                      <p>
+                        器にも、私たちのこだわりがあります。<br>熱々に温めた石鍋でスープカレーをお出しすることで、目の前に届いた瞬間から食欲をそそる香りが広がります。<br>最後の一口まで、できるだけ熱々のおいしさを楽しんでいただきたい。<br>そんな想いから、石鍋というスタイルを大切にしています。
+                      </p>
+                    </div>
+                  </div>
+                </li>
+        
+                <li class="p-page-about-curry__card">
+                  <div class="p-page-about-curry__card-image">
+                      <picture>
+                        <source media="(min-width: 768px)" srcset="./image/about/about-curry-vesitables-pc.jpg">
+                        <img src="./image/about/about-curry-vesitables-sp.jpg" alt="大きくカットした野菜が入ったスープカレー">
+                      </picture>
+                  </div>
+        
+                  <div class="p-page-about-curry__card-contents">
+                    <h3 class="p-page-about-curry__card-title">
+                      ゴロゴロ野菜も、主役のひとつ。
+                    </h3>
+        
+                    <div class="p-page-about-curry__card-text">
+                      <p>
+                        スープカレーの楽しみは、スープだけではありません。<br>大きくカットした野菜をゴロゴロと入れ、一つひとつの食材の存在感もしっかり楽しめる一杯に仕上げています。<br>野菜の甘み、食感、スパイスの香り。<br>それぞれが重なり合うことで、最後まで飽きずに楽しめる味を目指しています。
+                    </p>
+                    </div>
+                  </div>
+                </li>
+        
+              </ul>
+
+            </div>
+      
+          </div>
+        </div>
+      </section>
+
+      <!--食べ方 -->
+      <section class="p-page-about__enjoy p-page-about-enjoy">
+        <div class="l-inner">
+          <div class="p-page-about-enjoy__inner">
+      
+            <h2 class="p-page-about-enjoy__title c-section-title">
+              <span class="c-section-title__en">How to enjoy</span>
+              <span class="c-section-title__ja">菓樹のスープカレーの<br class="sp">おいしい食べ方</span>
+            </h2>
+      
+            <ol class="p-page-about-enjoy__lists">
+      
+              <li class="p-page-about-enjoy__list">
+                <div class="p-page-about-enjoy__visual">
+                  <span class="p-page-about-enjoy__number" aria-hidden="true">01</span>
+                  <div class="p-page-about-enjoy__image">
+                    <img src="./image/about/about-enjoy-howto1.png" alt="スプーンですくったごはん">
+                  </div>
+                </div>
+                <div class="p-page-about-enjoy__contents">
+                  <h3 class="p-page-about-enjoy__lead">
+                    ごはんをスープに浸して
+                  </h3>
+                  <p class="p-page-about-enjoy__text">
+                    スプーンにごはんをすくい、<br class="sp">スープに浸してお召し上がりください。
+                  </p>
+                </div>
+              </li>
+      
+              <li class="p-page-about-enjoy__list">
+                <div class="p-page-about-enjoy__visual">
+                  <span class="p-page-about-enjoy__number" aria-hidden="true">02</span>
+                  <div class="p-page-about-enjoy__image">
+                    <img src="./image/about/about-enjoy-howto2.png" alt="ごはんをスープカレーに浸した様子">
+                  </div>
+                </div>
+                <div class="p-page-about-enjoy__contents">
+                  <h3 class="p-page-about-enjoy__lead">
+                    スープと具材を楽しむ
+                  </h3>
+                  <p class="p-page-about-enjoy__text">
+                    ごはんをスープに浸しながら、合間に具材をいただき、それぞれのおいしさをお楽しみください。
+                  </p>
+                </div>
+              </li>
+      
+              <li class="p-page-about-enjoy__list">
+                <div class="p-page-about-enjoy__visual">
+                  <span class="p-page-about-enjoy__number" aria-hidden="true">03</span>
+                  <div class="p-page-about-enjoy__image">
+                    <img src="./image/about/about-enjoy-howto3.png" alt="ごはんを入れたスープカレー">
+                  </div>
+                </div>
+      
+                <div class="p-page-about-enjoy__contents">
+                  <h3 class="p-page-about-enjoy__lead">
+                    最後はごはんをスープの中へ
+                  </h3>
+                  <p class="p-page-about-enjoy__text">
+                    スープが半分ほどになったら、ごはんをスープの中へ。最後のひとくちまでおいしくお召し上がりいただけます。
+                  </p>
+                </div>
+              </li>
+      
+            </ol>
+      
+            <!-- お好みの食べ方で楽しんで -->
+            <div class="p-page-about-enjoy__more">
+              <div class="p-page-about-enjoy__more-image">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="./image/about/about-enjoy-more-pc.jpg">
+                    <img src="./image/about/about-enjoy-more-sp.jpg" alt="スープカレーに使用するスパイスと野菜">
+                  </picture>
+              </div>
+              <div class="p-page-about-enjoy__more-contents">
+                <h3 class="p-page-about-enjoy__more-title">
+                  <span class="p-page-about-enjoy__more-title-en">More</span>
+                  <span class="p-page-about-enjoy__more-title-ja">
+                    お好みの食べ方で楽しんで
+                  </span>
+                </h3>
+                <p class="p-page-about-enjoy__more-text">
+                  猫舌の方は、スープをごはんにかけて、少し冷ましながら。<br>ガッツリ食べたい方は、最初からごはんを全部スープに入れてもOK！
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 店舗のご案内 -->
+      <section class="p-page-about__info p-page-about-info">
+        <div class="l-inner">
+          <div class="p-page-about-info__inner">
+      
+            <h2 class="p-page-about-info__title c-section-title">
+              <span class="c-section-title__en">Shop Info</span>
+              <span class="c-section-title__ja">店舗のご案内</span>
+            </h2>
+      
+            <div class="p-page-about-info__contents">
+      
+              <!-- Googleマップ -->
+              <div class="p-page-about-info__map">
+                  <!-- <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.67316255413!2d131.1552446764421!3d33.58783434210871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3543faf7005765dd%3A0xcc542f67993d39b7!2z6I-T5qi5!5e0!3m2!1sja!2sjp!4v1798380188626!5m2!1sja!2sjp"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe> -->
+
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.67316255413!2d131.1552446764421!3d33.58783434210871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3543faf7005765dd%3A0xcc542f67993d39b7!2z6I-T5qi5!5e0!3m2!1sja!2sjp!4v1798380643744!5m2!1sja!2sjp"
+                      width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+                      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+      
+              <div class="p-page-about-info__body">
+      
+                <!-- 店舗情報 -->
+                <dl class="p-page-about-info__lists">
+      
+                  <div class="p-page-about-info__list">
+                    <dt>所在地</dt>
+                    <dd>福岡県築上郡上毛町吉岡６０９</dd>
+                  </div>
+      
+                  <div class="p-page-about-info__list">
+                    <dt>営業時間</dt>
+                    <dd>
+                      11時00分〜21時00分（ラストオーダー20時00分）<br>
+                      〜2026年10月より夜営業を再開〜
+                    </dd>
+                  </div>
+      
+                  <div class="p-page-about-info__list">
+                    <dt>定休日</dt>
+                    <dd>木曜日・年末年始</dd>
+                  </div>
+      
+                  <div class="p-page-about-info__list">
+                    <dt>駐車場</dt>
+                    <dd>20台</dd>
+                  </div>
+      
+                  <div class="p-page-about-info__list">
+                    <dt>電話番号</dt>
+                    <dd>
+                      <a href="tel:0979722410">0979-72-2410</a>
+                    </dd>
+                  </div>
+      
+                </dl>
+      
+                <!-- お車でのアクセス -->
+                <div class="p-page-about-info__access">
+      
+                  <h3 class="p-page-about-info__access-title">
+                    <img src="./image/common/icon-title-access.svg" alt="">
+                    <span>お車でのアクセス</span>
+                  </h3>
+      
+                  <div class="p-page-about-info__access-contents">
+      
+                    <div class="p-page-about-info__access-item">
+                      <h4 class="p-page-about-info__access-lead">
+                        小倉方面から
+                      </h4>
+                      <p class="p-page-about-info__access-text">
+                        国道10号線（中津バイパス）を南に向かって<br>「道の駅しんよしとみ」さんから直進約300m<br>＊高速道路を使う場合は、豊前ICを降りる
+                      </p>
+                    </div>
+      
+                    <div class="p-page-about-info__access-item">
+                      <h4 class="p-page-about-info__access-lead">
+                        中津方面から
+                      </h4>
+                      <p class="p-page-about-info__access-text">
+                        国道10号線（中津バイパス）を北に向かって<br>「スーパーセンタートライアル」さんから直進約1.5km<br>＊高速道路を使う場合は、上毛町ICを降りる
+                      </p>
+                    </div>
+      
+                  </div>
+                </div>
+              </div>
+      
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- お店の様子 -->
+      <section class="p-page-about__photos p-page-about-photos">
+        <div class="l-inner">
+          <div class="p-page-about-photos__inner">
+      
+            <h2 class="p-page-about-photos__title c-section-title">
+              <span class="c-section-title__en">Photos</span>
+              <span class="c-section-title__ja">お店の様子</span>
+            </h2>
+      
+            <div class="p-page-about-photos__contents">
+      
+              <!-- 拡大表示する画像 -->
+              <div class="p-page-about-photos__main">
+                <picture>
+                  <source id="js-about-photos-main-pc" media="(min-width: 768px)"
+                    srcset="./image/about/about-photos-01-pc.webp">
+                  <img id="js-about-photos-main" src="./image/about/about-photos-01-sp.webp" alt="菓樹の看板" loading="lazy">
+                </picture>
+              </div>
+      
+              <!-- サムネイルスライダー -->
+              <div class="p-page-about-photos__slider swiper" id="js-about-photos-swiper">
+      
+                <ul class="p-page-about-photos__lists swiper-wrapper">
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="true"
+                      data-pc="./image/about/about-photos-01-pc.webp" data-sp="./image/about/about-photos-01-sp.webp">
+                      <img src="./image/about/about-photos-01-thumb.webp" alt="外の看板" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-02-pc.webp" data-sp="./image/about/about-photos-02-sp.webp">
+                      <img src="./image/about/about-photos-02-thumb.webp" alt="スープカレーとご飯" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-03-pc.webp" data-sp="./image/about/about-photos-03-sp.webp">
+                      <img src="./image/about/about-photos-03-thumb.webp" alt="店外のテラス席" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-04-pc.webp" data-sp="./image/about/about-photos-04-sp.webp">
+                      <img src="./image/about/about-photos-04-thumb.webp" alt="スープカレーをスプーンですくう" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-05-pc.webp" data-sp="./image/about/about-photos-05-sp.webp">
+                      <img src="./image/about/about-photos-05-thumb.webp" alt="店内の様子" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-06-pc.webp" data-sp="./image/about/about-photos-06-sp.webp">
+                      <img src="./image/about/about-photos-06-thumb.webp" alt="いちごのスムージー" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-07-pc.webp" data-sp="./image/about/about-photos-07-sp.webp">
+                      <img src="./image/about/about-photos-07-thumb.webp" alt="スープカレーとごはん" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-08-pc.webp" data-sp="./image/about/about-photos-08-sp.webp">
+                      <img src="./image/about/about-photos-08-thumb.webp" alt="菓樹の店内" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-09-pc.webp" data-sp="./image/about/about-photos-09-sp.webp">
+                      <img src="./image/about/about-photos-09-thumb.webp" alt="スパイスと野菜" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-10-pc.webp" data-sp="./image/about/about-photos-10-sp.webp">
+                      <img src="./image/about/about-photos-10-thumb.webp" alt="菓樹のパフェ" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-11-pc.webp" data-sp="./image/about/about-photos-11-sp.webp">
+                      <img src="./image/about/about-photos-11-thumb.webp" alt="菓樹のスタッフ" loading="lazy">
+                    </button>
+                  </li>
+      
+                  <li class="p-page-about-photos__list swiper-slide">
+                    <button class="p-page-about-photos__button" type="button" aria-pressed="false"
+                      data-pc="./image/about/about-photos-12-pc.webp" data-sp="./image/about/about-photos-12-sp.webp">
+                      <img src="./image/about/about-photos-12-thumb.webp" alt="石鍋に入ったスープカレー" loading="lazy">
+                    </button>
+                  </li>
+      
+                </ul>
+              </div>
+      
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ショップCTA（バナー） -->
+      <!-- <div class="p-top-shop">
+        <div class="p-top-shop__inner l-inner"> -->
+      <div class="p-page-about__shop p-page-about-shop">
+        <div class="p-page-about-shop__inner l-inner">
+          <a href="https://nachurarufamu.stores.jp" target="_blank">
+            <picture>
+              <source media="(min-width: 768px)" srcset="./image/common/banner-shop-pc.jpg">
+              <img src="./image/common/banner-shop-sp.jpg" alt="">
+            </picture>
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA お席の予約バナー -->
+      <!-- <section class="p-top-reserve"> -->
+      <section class="p-page-about__reserve p-cta-reserve">
+        <!-- <div class="p-top-reserve__inner"> -->
+        <div class="l-inner">
+          <div class="p-cta-reserve__panel">
+      
+            <h2 class="p-cta-reserve__heading">
+              <img src="./image/common/icon-reserve.svg" alt="">
+              <span>お席のご予約はこちら</span>
+            </h2>
+      
+            <div class="p-cta-reserve__body">
+              <div class="p-cta-reserve__photo">
+                <picture>
+                  <source media="(min-width: 768px)" srcset="./image/common/cta-reserve-image-pc.jpg">
+                  <img src="./image/common/cta-reserve-image-sp.jpg" alt="菓樹の店内" loading="lazy">
+                </picture>
+              </div>
+      
+              <div class="p-cta-reserve__box-column">
+      
+                <p class="p-cta-reserve__text">
+                  お席の確保がされているので、安心してご来店いただけます。
+                </p>
+                <div class="p-cta-reserve__text-under">
+      
+                  <div class="p-cta-reserve__icon-area">
+                    <div class="p-cta-reserve__button-wrap">
+                      <a href="#" class="p-cta-reserve__button c-button-link c-button-link--cta">
+                        <!-- <span>お席を予約する</span> -->
+                        お席を予約する
+                        <!-- <img class="c-button-link__icon" src="./image/common/icon-circle-button-arrow.svg" alt=""> -->
+                      </a>
+                    </div>
+      
+                    <p class="p-cta-reserve__note">
+                      ※STORESのサイトに繋がります
+                    </p>
+                  </div>
+                  <div class="p-cta-reserve__staff">
+                    <img src="./image/common/icon-reserve-staff.svg" alt="" loading="lazy">
+                  </div>
+                </div>
+      
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- </div> -->
+      </section>
+
+        <!-- CTA LINE登録 -->
+      <div class="p-page-about__line p-cta-line">
+        <div class="l-inner">
+          <div class="p-cta-line__inner">
+            <a href="#" class="p-cta-line__banner">
+      
+              <!-- 3枚の写真を横につないだ背景 -->
+              <picture>
+                <source media="(min-width: 768px)" srcset="./image/common/cta-shop-image-pc.jpg">
+                <img class="p-cta-line__background" src="./image/common/cta-shop-image-sp.jpg" alt="" loading="lazy">
+              </picture>
+      
+              <!-- 緑の幕 -->
+              <span class="p-cta-line__overlay" aria-hidden="true"></span>
+      
+              <!-- 通常時の文字 -->
+              <div class="p-cta-line__contents">
+                <img class="p-cta-line__phone" src="./image/common/icon-phone.svg" alt="">
+                <p class="p-cta-line__sub">
+                  通販やお席のご予約がもっと便利に！
+                </p>
+                <p class="p-cta-line__main">
+                  LINE公式アカウント<br>
+                  友だち募集中
+                </p>
+              </div>
+      
+              <!-- ホバー時の文字 -->
+              <div class="p-cta-line__hover-heading" aria-hidden="true">
+                <img src="./image/common/icon-phone.svg" alt="">
+                <span>LINE公式 友だち募集中</span>
+              </div>
+      
+              <img class="p-cta-line__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="">
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="p-footer">
+      <div class="p-footer__main">
+        <div class="l-inner">
+          <div class="p-footer__inner">
+  
+            <a href="./index.html" class="p-footer__logo">
+              <img src="./image/common/logo-column-white.svg" alt="スープカレーの菓樹 トップページ" width="110" height="134">
+            </a>
+  
+            <div class="p-footer__links">
+              <nav class="p-footer__nav" aria-label="フッターナビゲーション">
+                <ul class="p-footer__nav-list">
+                  <li><a href="./page-about.html">菓樹について</a></li>
+                  <li><a href="#">メニュー</a></li>
+                  <li><a href="#">会社案内</a></li>
+                  <li><a href="#">お席の予約</a></li>
+                  <li><a href="https://nachurarufamu.stores.jp" target="_blank">通販</a></li>
+                  <li><a href="#">アクセス</a></li>
+                </ul>
+              </nav>
+
+              <div class="p-footer__buttons">
+                <a href="#" class="p-footer__button c-button-link c-button-link--green">
+                  <span>お席を予約する</span>
+                </a>
+                <a href="https://nachurarufamu.stores.jp" target="_blank" rel="noopener"
+                  class="p-footer__button c-button-link c-button-link--orange">
+                  <span>通販で購入する</span>
+                </a>
+              </div>
+
+              <a href="https://www.instagram.com/naturalfarm_kajyu/" class="p-footer__instagram" aria-label="菓樹のInstagram">
+                <img src="./image/common/icon-insta-backcolor-white.svg" alt="" width="50" height="50">
+              </a>
+            </div>
+  
+          </div>
+
+        </div>
+      </div>
+
+      <div class="p-footer__bottom">
+        <div class="l-inner">
+          <div class="p-footer__bottom-inner">
+            <a href="#" class="p-footer__privacy">
+              プライバシーポリシー
+            </a>
+  
+            <small class="p-footer__copyright">
+              © 2026 Soup Curry. All rights reserved.
+            </small>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+
+    <!-- 追従タブ -->
+    <div class="p-tab">
+      <ul class="p-tab__lists">
+        <li class="p-tab__list">
+          <a href="#" class="p-tab__button c-button-tab c-button-tab--green">
+            <span>お席を<br class="pc">予約する</span>
+          </a>
+        </li>
+        <li class="p-tab__list">
+          <a href="https://nachurarufamu.stores.jp" target="_blank" class="p-tab__button c-button-tab c-button-tab--orange">
+            <span>通販で<br class="pc">購入する</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

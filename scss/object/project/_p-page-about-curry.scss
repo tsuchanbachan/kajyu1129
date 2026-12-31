@@ -1,0 +1,207 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-page-about-curry {
+  background-color: #f2f0e8;
+
+  @include mq(md) {
+
+  }
+}
+
+.p-page-about-curry__inner {
+  max-width: 48rem;
+  margin-inline: auto;
+
+  @include mq(md) {
+    max-width: none;
+  }
+}
+
+.p-page-about-curry__title {
+  text-align: center;
+}
+
+.p-page-about-curry__contents {
+  margin-top: 3rem;
+
+  @include mq(md) {
+    margin-top: 9rem;
+  }
+}
+
+.p-page-about-curry__image {
+  width: 100%;
+
+  @include mq(md) {
+    // width: calc(1379 / 1600 * 100vw);
+    // width: 107.734375%;
+    width: calc(1379 / 1280 * 100%);
+    max-width: calc(50% + 50vw - 1rem);
+  }
+}
+
+// .p-page-about-curry__image picture,
+.p-page-about-curry__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 335 / 248.63;
+
+  @include mq(md) {
+    aspect-ratio: 1379.45 / 944.08;
+  }
+}
+
+// .p-page-about-curry__image img {
+// }
+
+.p-page-about-curry__intro-contents {
+  margin-top: 3rem;
+  position: relative;
+
+  @include mq(md) {
+    margin-top: 4.5rem;
+  }
+}
+
+.p-page-about-curry__lead {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-bottom: .5rem;
+  border-bottom: 1px dashed $color-main;
+  color: $color-green;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: center;
+
+  @include mq(md) {
+    font-size: 2.8rem;
+    padding-bottom: 0.9rem;
+  }
+}
+
+.p-page-about-curry__text {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    max-width: 80rem;
+    margin-top: 5.7rem;
+    margin-inline: auto;
+    font-size: 1.6rem;
+    line-height: 2;
+    text-align: center;
+  }
+}
+
+.p-page-about-curry__text p+p {
+  margin-top: 2.5rem;
+
+  @include mq(md) {
+    margin-top: 2.5rem;
+  }
+}
+
+.p-page-about-curry__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.7rem;
+  margin-top: 4.3rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10rem;
+    margin-top: 8rem;
+  }
+}
+
+.p-page-about-curry__card {
+  background-color: #fff;
+  padding: 1.5rem;
+
+  @include mq(md) {
+    padding: 3rem;
+  }
+}
+
+// .p-page-about-curry__card-image picture,
+.p-page-about-curry__card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 305 / 203;
+
+  @include mq(md) {
+    aspect-ratio: 520 / 347;
+  }
+}
+
+// .p-page-about-curry__card-image img {
+// }
+
+.p-page-about-curry__card-contents {
+  margin-top: 2rem;
+
+  @include mq(md) {
+    margin-top: 3.4rem;
+  }
+}
+
+.p-page-about-curry__card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1.8rem;
+  font-weight: $font-bold;
+  line-height: calc(29 / 18);
+  letter-spacing: 0.02em;
+  padding-bottom: .5rem;
+  border-bottom: 1px dashed $color-main;
+
+  @include mq(md) {
+    gap: 1.5rem;
+    font-size: 2.4rem;
+    line-height: calc(38 / 24);
+    padding-bottom: .8rem;
+  }
+}
+
+.p-page-about-curry__card-text {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    margin-top: 3rem;
+    font-size: 1.6rem;
+  }
+}
+
+// .p-page-about-curry__card-text p+p {
+//   margin-top: 1rem;
+// }
+
+// 緑の丸
+.p-page-about-curry__card-title::before {
+  content: "";
+  display: block;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  // border: 0.4rem solid $color-green;
+  border: 0.5rem solid $color-green;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+
+  @include mq(md) {
+    // width: 1.8rem;
+    width: 2.4rem;
+    border: 0.6rem solid $color-green;
+    margin-top: 0.7rem;
+  }
+}

@@ -1,0 +1,93 @@
+@use "../../global" as *;
+@use "sass:math";
+
+
+.p-page-about-message__inner {
+  padding-inline: 2rem;
+  // max-width: 140.5rem;
+  max-width: 160rem;
+  width: 100%;
+  // margin-right: auto;
+  margin-inline: auto;
+    
+  @include mq(md) {
+    padding-inline: 3.5rem 16.6rem;
+  }
+}
+
+.p-page-about-message__contents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "image"
+    "text";
+  gap: 3rem;
+  
+  @include mq(md) {
+    grid-template-columns: minmax(0, 1fr) 61.6rem;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "image title"
+      "image text";
+    column-gap: 8rem;
+    row-gap: 4.4rem;
+    align-items: start;
+  }
+}
+
+.p-page-about-message__title {
+  grid-area: title;
+  text-align: center;
+
+  @include mq(md) {
+    text-align: left;
+  }
+}
+
+.p-page-about-message__image {
+  grid-area: image;
+  width: 100%;
+}
+
+.p-page-about-message__image picture,
+.p-page-about-message__image img {
+  display: block;
+  width: 100%;
+}
+
+.p-page-about-message__image img {
+  aspect-ratio: 335 / 304;
+
+  @include mq(md) {
+    aspect-ratio: 709 / 682;
+  }
+}
+
+.p-page-about-message__text {
+  grid-area: text;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+    max-width: 48rem;
+    margin-inline: auto;
+      
+      @include mq(md) {
+    max-width: none;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    margin-top: 1.3rem;
+    margin-left: .7rem;
+  }
+}
+
+.p-page-about-message__text p+p {
+  // margin-top: calc(1.4rem * 1.8);
+  margin-top: 2.5rem;
+
+  @include mq(md) {
+    margin-top: 2.92rem;
+    
+  }
+}

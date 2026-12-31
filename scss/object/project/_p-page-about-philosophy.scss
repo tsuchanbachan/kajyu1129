@@ -1,0 +1,136 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-page-about-philosophy {
+  position: relative;
+  isolation: isolate;
+
+  @include mq(md) {
+
+  }
+}
+
+// 背景写真
+.p-page-about-philosophy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 375 / 205;
+  background: url("../image/about/about-philosophy-sp.jpg") no-repeat center / cover;
+  z-index: -2;
+
+  @include mq(md) {
+    background: url("../image/about/about-philosophy-pc.jpg") no-repeat center / cover;
+    aspect-ratio: 1600 / 1082;
+
+  }
+}
+
+// ベージュのアーチ
+.p-page-about-philosophy::after {
+  content: "";
+  position: absolute;
+  // top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 375 / 38;
+  background: url("../image/about/about-philosophy-arch-sp.svg") no-repeat center top / 100% 100%;
+  z-index: -1;
+  top: -0.1rem;
+
+  @include mq(md) {
+    background: url("../image/about/about-philosophy-arch-pc.svg") no-repeat center top / 100% 100%;
+    aspect-ratio: 1600 / 160;
+  }
+}
+
+// 記事部分の配置
+.p-page-about-philosophy__inner {
+  // padding-top: 16.5rem;
+  padding-top: vw(165, 375);
+  padding-bottom: 4rem;
+
+  @include mq(md) {
+    padding-top: 15rem;
+    padding-bottom: 7rem;
+
+    // 背景写真の高さを確保
+    min-height: vw(1082, 1600);
+  
+    // 記事部分を縦方向に中央寄せ
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.p-page-about-philosophy__body {
+  width: 100%;
+  // 中間幅対策
+  max-width: 48rem;
+  margin-inline: auto;
+  // margin-left: auto;
+  padding: 3rem 1.5rem 3rem;
+  background-color: #f2f0e8;
+  border-radius: 0.8rem;
+
+  @include mq(md) {
+    max-width: 65.6rem;
+    // margin-left: 0;
+    margin-right: 0;
+    margin-left: auto;
+    padding: 5rem 5rem 5rem;
+    border-radius: 1rem;
+  }
+}
+
+// タイトル・キャッチコピー・本文
+.p-page-about-philosophy__title {
+  text-align: left;
+}
+
+.p-page-about-philosophy__contents {
+  margin-top: 6.3rem;
+
+  @include mq(md) {
+    margin-top: 8rem;
+  }
+}
+
+.p-page-about-philosophy__lead {
+  font-size: 1.8rem;
+  font-weight: $font-bold;
+  line-height: calc(29 / 18);
+  letter-spacing: 0.02em;
+  color: $color-green;
+  padding-bottom: .8rem;
+  border-bottom: 1px dashed $color-main;
+
+  @include mq(md) {
+    font-size: 2.8rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+.p-page-about-philosophy__text {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    margin-top: 3rem;
+    font-size: 1.6rem;
+    // line-height: 2;
+  }
+}
+
+.p-page-about-philosophy__text p+p {
+  margin-top: 2.4rem;
+
+  @include mq(md) {
+    margin-top: 3rem;
+  }
+}

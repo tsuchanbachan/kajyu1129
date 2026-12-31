@@ -1,8 +1,6 @@
 @use "sass:map";
 @use '../../global' as *;
 
-@use "../../global" as *;
-
 .p-footer {
   position: relative;
   color: #fff;
@@ -51,8 +49,11 @@
 
 .p-footer__inner,
 .p-footer__bottom-inner {
-  padding-inline: 9rem;
-  margin-inline: auto;
+  @include mq(md) {
+    padding-inline: 9rem;
+    margin-inline: auto;
+    
+  }
 }
 
 .p-footer__inner {
@@ -91,12 +92,14 @@
   align-items: center;
   gap: 30px;
   margin-top: 30px;
+  width: 100%;
 
   @include mq(md) {
     flex-direction: row;
     align-items: flex-start;
     gap: clamp(24px, 3.75vw, 60px);
     margin-top: 0;
+    width: auto; // 追加
   }
 }
 
@@ -180,6 +183,8 @@
 // リンクのホバー
 .p-footer a {
   text-decoration: none;
+}
+.p-footer a:not(.c-button-link) {
   transition: opacity 0.3s ease;
 
   @media (any-hover: hover) {
@@ -187,4 +192,44 @@
       opacity: 0.7;
     }
   }
+}
+
+// ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
+// フッター内ボタンの予約・通販ボタン（SPのみ）
+.p-footer__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 33.5rem;
+
+  // 狭い画面では縦並び
+  @media (max-width: 359px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+// フッター内のボタンサイズ調整
+.p-footer__button.c-button-link {
+  padding: 1.2rem 0.5rem;
+  font-size: 1.3rem;
+}
+
+// アイコンとテキストの間隔
+.p-footer__button.c-button-link span {
+  padding-inline: 2.6rem 0;
+}
+
+// アイコンサイズ
+.p-footer__button.c-button-link span::before {
+  width: 2rem;
+}
+
+// 緑ボタンの枠線
+.p-footer__button.c-button-link--green {
+  border-color: #fff;
 }

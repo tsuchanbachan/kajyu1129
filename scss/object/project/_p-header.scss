@@ -4,7 +4,7 @@
 // ヘッダー
 .p-header {
   // background-color: $color-back-basic;
-  background-color: rgba(234,230,217,0.7);
+  // background-color: rgba(234,230,217,0.7);
   // padding-block: 1rem .5rem;
 
   width: 100%;
@@ -42,7 +42,7 @@ body.is-drawer-open .p-header {
   }
 }
 
-.p-header__inner h1 {
+.p-header__logo {
   width: 12rem;
   margin: 0;
 
@@ -51,7 +51,7 @@ body.is-drawer-open .p-header {
   }
 }
 
-.p-header__inner h1 a {
+.p-header__logo a {
   transition: opacity .4s;
   // height: $header-height-sp;
   // display: flex;
@@ -68,7 +68,7 @@ body.is-drawer-open .p-header {
   }
 }
 
-.p-header__inner h1 img {
+.p-header__logo img {
   display: block;
   // height: 39px;
   // width: auto;

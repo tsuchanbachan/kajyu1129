@@ -1,0 +1,64 @@
+@use "sass:map";
+@use '../../global' as *;
+
+.p-breadcrumb__lists {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: .5rem;
+
+  @include mq(md) {
+    padding-block: 1rem;
+  }
+}
+
+.p-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  line-height: calc(19 / 12);
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    font-size: 1.5rem;
+    line-height: calc(24 / 15);
+    gap: 1.2rem;
+  }
+}
+
+.p-breadcrumb__list a {
+  display: block;
+  transition: opacity 0.4s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.p-breadcrumb__list img {
+  display: block;
+  width: 1.6rem;
+  height: auto;
+
+  @include mq(md) {
+    width: 2.4rem;
+  }
+}
+
+// 区切り線
+.p-breadcrumb__list+.p-breadcrumb__list::before {
+  content: "";
+  display: block;
+  width: 0.8rem;
+  height: 1px;
+  background-color: currentColor;
+  flex-shrink: 0;
+
+  @include mq(md) {
+    width: 1rem;
+  }
+}
