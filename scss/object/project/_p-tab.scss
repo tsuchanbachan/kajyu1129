@@ -6,7 +6,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 999;
 
   // MVが見えている間は隠す
   opacity: 0;
@@ -30,7 +30,9 @@
 
 .p-tab__lists {
   display: flex;
-  column-gap: .5rem;
+  // column-gap: .5rem;
+  column-gap: calc(5 / 375 * 100%);
+  
   justify-content: center;
 
   padding-inline: .5rem;
@@ -56,15 +58,15 @@
 .p-tab__button {
   @include mq(md) {
     transition: transform .3s ease;
-  }
-  @media (any-hover: hover) {
-    &:hover {
-      transform: translateX(-2rem);
+    @media (any-hover: hover) {
+      &:hover {
+        transform: translateX(-2rem);
+      }
     }
   }
 }
 
-.p-tab__button.focus-visible {
+.p-tab__button:focus-visible {
   @include mq(md) {
     transform: translateX(-2rem);
   }

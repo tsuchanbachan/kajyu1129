@@ -1,0 +1,195 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-page-about-history>.l-inner {
+  @include mq(md) {
+    padding-inline: max(4rem, 32px);
+  }
+}
+
+.p-page-about-history__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "curry curry"
+    "title shop"
+    "lists lists"
+    "sweets sweets";
+  column-gap: 1rem;
+  row-gap: 2rem;
+  align-items: start;
+
+  max-width: 48rem;
+  margin-inline: auto;
+
+  @include mq(md) {
+    // grid-template-columns: minmax(0, 53fr) minmax(0, 61fr);
+    grid-template-columns: minmax(0, 60fr) minmax(0, 61fr);
+    grid-template-areas:
+      "title curry"
+      "lists curry"
+      "lists shop"
+      ".     sweets";
+    column-gap: 2rem;
+    row-gap: 2rem;
+
+    max-width: none;
+  }
+}
+
+.p-page-about-history__title {
+  grid-area: title;
+  text-align: left;
+  align-self: center;
+  
+  @include mq(md) {
+    align-self: start;
+    margin-top: 7rem;
+
+  }
+}
+
+// 年表
+.p-page-about-history__lists {
+  grid-area: lists;
+  display: grid;
+  gap: 2rem;
+  margin-top: 0.2rem;
+
+  @include mq(md) {
+    gap: 2.4rem;
+    margin-top: 5.7rem;
+  }
+}
+
+.p-page-about-history__list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+
+  @include mq(md) {
+    gap: 3rem;
+  }
+}
+
+.p-page-about-history__year {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 5rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  // background-color: $color-green;
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  position: relative;
+
+  @include mq(md) {
+    width: 6rem;
+    font-size: 1.6rem;
+  }
+}
+
+.p-page-about-history__year::before {
+  content: "";
+  position: absolute;
+  width: 5rem;
+  aspect-ratio: 1 / 1;
+  background-color: $color-green;
+  mask: url("../image/common/icon-circle-brown.svg") center / cover no-repeat;
+
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+
+  @include mq(md) {
+    width: 6rem;
+  }
+}
+
+
+.p-page-about-history__text {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    // 年表の文字サイズ・PC時
+    font-size: max(1.7rem, 12px);
+  }
+}
+
+// 画像
+.p-page-about-history__image {
+  width: 100%;
+  margin-left: 3rem;
+}
+
+.p-page-about-history__image img {
+  display: block;
+  width: 100%;
+  // height: auto;
+}
+
+// カレー画像
+.p-page-about-history__image--first {
+  grid-area: curry;
+  justify-self: end;
+  max-width: 18rem;
+  aspect-ratio: 180 / 132;
+
+  @include mq(md) {
+    max-width: 50.9rem;
+    aspect-ratio: 509 / 373;
+  }
+}
+
+// 店内画像
+.p-page-about-history__image--second {
+  grid-area: shop;
+  justify-self: end;
+  max-width: 16.6rem;
+  aspect-ratio: 166 / 111;
+
+  @include mq(md) {
+    max-width: 56.4rem;
+    justify-self: start;
+    aspect-ratio: 564 / 378;
+  }
+}
+
+// スイーツ画像
+.p-page-about-history__image--third {
+  grid-area: sweets;
+  justify-self: center;
+  max-width: 12.4rem;
+  aspect-ratio: 124 / 101;
+
+  @include mq(md) {
+    max-width: 29.3rem;
+    aspect-ratio: 293 / 240;
+    justify-self: start;
+    margin-left: 7.7rem;
+  }
+}
+
+// 年と年の間の縦線
+.p-page-about-history__list:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  height: calc(100% + 2rem);
+  border-left: 1px dashed $color-main;
+  top: 50%;
+  left: 2.5rem;
+  transform: translateX(-50%);
+
+  @include mq(md) {
+    height: calc(100% + 2.5rem);
+    left: 3rem;
+  }
+}

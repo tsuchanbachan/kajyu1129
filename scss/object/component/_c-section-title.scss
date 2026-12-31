@@ -1,0 +1,47 @@
+@use "../../global" as *;
+@use "sass:math";
+
+// 英語
+// .p-top-access__heading {
+.c-section-title {
+  text-align: center;
+  // position: relative;
+  // z-index: 0;
+
+  @include mq(md) {
+    // padding-bottom: 0;
+  }
+}
+
+.c-section-title__en {
+  font-family: $font-apple;
+  font-size: 3.2rem;
+  line-height: calc(38 / 32);
+  letter-spacing: 0;
+  color: $color-beige-thin;
+  display: block;
+
+  @include mq(md) {
+    font-size: 8rem;
+    line-height: calc(96 / 80);
+  }
+}
+
+// 日本語タイトル
+.c-section-title__ja {
+  margin-top: 1rem;
+  font-size: 2rem;
+  line-height: calc(28 / 20);
+  letter-spacing: 0.05em;
+  font-weight: $font-bold;
+  display: block;
+
+  // position: relative;
+  // z-index: 1;
+
+  @include mq(md) {
+    margin-top: 1.5rem;
+    font-size: 3.2rem;
+    line-height: calc(45 / 32);
+  }
+}

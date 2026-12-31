@@ -1,0 +1,191 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-page-about-info__inner {
+  max-width: 48rem;
+  margin-inline: auto;
+
+  @include mq(md) {
+    max-width: none;
+  }
+}
+
+.p-page-about-info__title {
+  text-align: center;
+}
+
+.p-page-about-info__contents {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 3rem;
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10rem;
+    margin-top: 9rem;
+  }
+}
+
+.p-page-about-info__map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 335 / 225;
+  box-sizing: border-box;
+  border: 0.5rem solid $color-beige-thin;
+  border-radius: 0.5rem;
+  overflow: hidden;
+
+  @include mq(md) {
+    // flex: 0 0 53.125%;
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 680 / 754;
+    border-width: 1rem;
+    border-radius: 0.8rem;
+  }
+}
+
+.p-page-about-info__map iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p-page-about-info__body {
+  width: 100%;
+  min-width: 0;
+
+  @include mq(md) {
+    // flex: 1;
+    flex: 0 0 max(50rem, 360px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 4rem;
+  }
+}
+
+.p-page-about-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 1.2rem .8rem;
+  border-bottom: 1px solid rgba($color-main, 0.3);
+  font-size: 1.4rem;
+  line-height: calc(25 / 14);
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    flex-direction: row;
+    gap: 2rem;
+    padding-block: 1.5rem;
+    font-size: 1.6rem;
+  }
+}
+
+.p-page-about-info__list:first-child {
+  padding-top: 0;
+}
+
+.p-page-about-info__list dt {
+  color: $color-green;
+  font-weight: $font-bold;
+
+  @include mq(md) {
+    flex: 0 0 11rem;
+  }
+}
+
+.p-page-about-info__list dd {
+  margin: 0;
+
+  @include mq(md) {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.p-page-about-info__list dd a {
+  font-family: $font-quick;
+  letter-spacing: 0.03em;
+}
+
+.p-page-about-info__access {
+  margin-top: 3rem;
+  padding: 1.5rem 1.5rem;
+  background-color: #fff;
+  border-radius: 0.8rem;
+
+  @include mq(md) {
+    margin-top: 0;
+    padding: 2rem 3rem;
+  }
+}
+
+.p-page-about-info__access-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed $color-main;
+  font-size: 1.8rem;
+  font-weight: 700;
+
+  @include mq(md) {
+    font-size: 2.4rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+.p-page-about-info__access-title img {
+  width: 3rem;
+  height: auto;
+
+  @include mq(md) {
+    width: 4rem;
+  }
+}
+
+.p-page-about-info__access-contents {
+  margin-top: 2.2rem;
+
+  @include mq(md) {
+    margin-top: 3rem;
+  }
+}
+
+.p-page-about-info__access-item+.p-page-about-info__access-item {
+  margin-top: 2rem;
+
+  @include mq(md) {
+    margin-top: 3rem;
+  }
+}
+
+.p-page-about-info__access-lead {
+  color: $color-orange;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  @include mq(md) {
+    font-size: 1.6rem;
+  }
+}
+
+.p-page-about-info__access-text {
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    font-size: 1.6rem;
+  }
+}

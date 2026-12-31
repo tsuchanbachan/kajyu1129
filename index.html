@@ -30,7 +30,7 @@
     <header class="p-header">
 
       <div class="p-header__inner">
-        <h1>
+        <h1 class="p-header__logo">
           <a href="#">
               <img src="./image/common/logo-row.svg" alt="スープカレーの菓樹">
           </a>
@@ -54,7 +54,7 @@
               <nav>
                 <ul>
                   <li class="p-drawer__list p-drawer__list--about">
-                    <a href="#">菓樹について</a>
+                    <a href="./page-about.html">菓樹について</a>
                   </li>
                   <li class="p-drawer__list p-drawer__list--menu">
                     <a href="#">メニュー</a>
@@ -126,8 +126,8 @@
                 </p>
                 <div class="p-top-mv__contents-head test-p-top-mv-head">
                   <picture>
-                    <source media="(min-width: 768px)" srcset="./image/top/test-mv-catch-pc.png">
-                    <img src="./image/top/test-mv-catch-sp.png" alt="20種類以上を自家ブレンドしたスパイスと、ここでしか味わえないグツグツ石鍋">
+                    <source media="(min-width: 768px)" srcset="./image/top/mv-catch-pc.png">
+                    <img src="./image/top/mv-catch-sp.png" alt="20種類以上を自家ブレンドしたスパイスと、ここでしか味わえないグツグツ石鍋">
                   </picture>
                 </div>
               </div>
@@ -605,45 +605,46 @@
       </div>
 
       <!-- CTA お席の予約バナー -->
-      <section class="p-top-reserve">
+      <!-- <section class="p-top-reserve"> -->
+      <section class="p-top__reserve p-cta-reserve">
         <!-- <div class="p-top-reserve__inner"> -->
           <div class="l-inner">
-            <div class="p-top-reserve__panel">
+            <div class="p-cta-reserve__panel">
   
-              <h2 class="p-top-reserve__heading">
+              <h2 class="p-cta-reserve__heading">
                 <img src="./image/common/icon-reserve.svg" alt="">
                 <span>お席のご予約はこちら</span>
               </h2>
   
-              <div class="p-top-reserve__body">
-                <div class="p-top-reserve__photo">
+              <div class="p-cta-reserve__body">
+                <div class="p-cta-reserve__photo">
                     <picture>
                       <source media="(min-width: 768px)" srcset="./image/common/cta-reserve-image-pc.jpg">
                       <img src="./image/common/cta-reserve-image-sp.jpg" alt="菓樹の店内" loading="lazy">
                     </picture>
                 </div>
   
-                <div class="p-top-reserve__box-column">
+                <div class="p-cta-reserve__box-column">
   
-                  <p class="p-top-reserve__text">
+                  <p class="p-cta-reserve__text">
                     お席の確保がされているので、安心してご来店いただけます。
                   </p>
-                  <div class="p-top-reserve__text-under">
+                  <div class="p-cta-reserve__text-under">
   
-                    <div class="p-top-reserve__icon-area">
-                      <div class="p-top-reserve__button-wrap">
-                        <a href="#" class="p-top-reserve__button c-button-link c-button-link--cta">
+                    <div class="p-cta-reserve__icon-area">
+                      <div class="p-cta-reserve__button-wrap">
+                        <a href="#" class="p-cta-reserve__button c-button-link c-button-link--cta">
                           <!-- <span>お席を予約する</span> -->
                           お席を予約する
                           <!-- <img class="c-button-link__icon" src="./image/common/icon-circle-button-arrow.svg" alt=""> -->
                         </a>
                       </div>
   
-                      <p class="p-top-reserve__note">
+                      <p class="p-cta-reserve__note">
                         ※STORESのサイトに繋がります
                       </p>
                     </div>
-                    <div class="p-top-reserve__staff">
+                    <div class="p-cta-reserve__staff">
                       <img src="./image/common/icon-reserve-staff.svg" alt="" loading="lazy">
                     </div>
                   </div>
@@ -655,40 +656,41 @@
         <!-- </div> -->
       </section>
 
-        <!-- CTA LINE登録 -->
-      <div class="p-top-line">
+      <!-- CTA LINE登録 -->
+      <!-- <div class="p-top-line"> -->
+      <div class="p-top__line p-cta-line">
         <div class="l-inner">
-          <div class="p-top-line__inner">
-            <a href="#" class="p-top-line__banner">
+          <div class="p-cta-line__inner">
+            <a href="#" class="p-cta-line__banner">
       
               <!-- 3枚の写真を横につないだ背景 -->
                 <picture>
                   <source media="(min-width: 768px)" srcset="./image/common/cta-shop-image-pc.jpg">
-                  <img class="p-top-line__background" src="./image/common/cta-shop-image-sp.jpg" alt="" loading="lazy">
+                  <img class="p-cta-line__background" src="./image/common/cta-shop-image-sp.jpg" alt="" loading="lazy">
                 </picture>
       
               <!-- 緑の幕 -->
-              <span class="p-top-line__overlay" aria-hidden="true"></span>
+              <span class="p-cta-line__overlay" aria-hidden="true"></span>
       
               <!-- 通常時の文字 -->
-              <div class="p-top-line__contents">
-                <img class="p-top-line__phone" src="./image/common/icon-phone.svg" alt="">
-                <p class="p-top-line__sub">
+              <div class="p-cta-line__contents">
+                <img class="p-cta-line__phone" src="./image/common/icon-phone.svg" alt="">
+                <p class="p-cta-line__sub">
                   通販やお席のご予約がもっと便利に！
                 </p>
-                <p class="p-top-line__main">
+                <p class="p-cta-line__main">
                   LINE公式アカウント<br>
                   友だち募集中
                 </p>
               </div>
       
               <!-- ホバー時の文字 -->
-              <div class="p-top-line__hover-heading" aria-hidden="true">
+              <div class="p-cta-line__hover-heading" aria-hidden="true">
                 <img src="./image/common/icon-phone.svg" alt="">
                 <span>LINE公式 友だち募集中</span>
               </div>
       
-              <img class="p-top-line__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="">
+              <img class="p-cta-line__arrow" src="./image/common/icon-circle-button-arrow.svg" alt="">
             </a>
           </div>
         </div>
@@ -708,7 +710,7 @@
             <div class="p-footer__links">
               <nav class="p-footer__nav" aria-label="フッターナビゲーション">
                 <ul class="p-footer__nav-list">
-                  <li><a href="#">菓樹について</a></li>
+                  <li><a href="./page-about.html">菓樹について</a></li>
                   <li><a href="#">メニュー</a></li>
                   <li><a href="#">会社案内</a></li>
                   <li><a href="#">お席の予約</a></li>
@@ -716,6 +718,16 @@
                   <li><a href="#">アクセス</a></li>
                 </ul>
               </nav>
+
+              <div class="p-footer__buttons">
+                <a href="#" class="p-footer__button c-button-link c-button-link--green">
+                  <span>お席を予約する</span>
+                </a>
+                <a href="https://nachurarufamu.stores.jp" target="_blank" rel="noopener"
+                  class="p-footer__button c-button-link c-button-link--orange">
+                  <span>通販で購入する</span>
+                </a>
+              </div>
   
               <a href="https://www.instagram.com/naturalfarm_kajyu/" class="p-footer__instagram" aria-label="菓樹のInstagram">
                 <img src="./image/common/icon-insta-backcolor-white.svg" alt="" width="50" height="50">
