@@ -59,3 +59,56 @@
     font-size: 2.4rem;
   }
 }
+
+// .p-top-shop__contact {
+.p-top-shop-info__contact {
+  margin-top: 1.5rem;
+
+  @include mq(md) {
+    margin-top: 4rem;
+  }
+}
+
+// .p-top-shop__item {
+.p-top-shop-info__item {
+  font-size: 1.4rem;
+  // line-height: 1.8;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  display: flex;
+  flex-direction: column;
+  row-gap: .3rem;
+  padding-block: .75rem .75rem;
+
+  border-bottom: solid 1px #CFC5B5;
+
+  @include mq(md) {
+    font-size: 1.6rem;
+    border-bottom: none;
+    flex-direction: row;
+    padding-block: 0;
+    line-height: calc(39 / 16);
+
+  }
+}
+
+.p-top-shop-info__label {
+  font-weight: $font-bold;
+
+  @include mq(md) {
+    width: 8.9rem;
+    border-right: solid 1px #CFC5B5;
+  }
+
+}
+
+.p-top-shop-info__data {
+  @include mq(md) {
+    padding-left: 2rem;
+  }
+}
+
+.p-top-shop-info__data--en {
+  font-family: $font-quick;
+
+}

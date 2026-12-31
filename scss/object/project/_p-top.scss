@@ -9,6 +9,13 @@
   }
 }
 
+.p-top__net-shop {
+  @include mq(md) {
+    padding-top: 10rem;
+    padding-bottom: 15rem;
+  }
+}
+
 .p-top__reserve {
   padding-top: 3.9rem;
   padding-bottom: 3rem;
@@ -19,6 +26,8 @@
     padding-bottom: 4rem;
   }
 }
+
+
 
 .p-top__line {
   padding-top: 3rem;

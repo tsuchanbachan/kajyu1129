@@ -155,7 +155,7 @@
       </div>
 
       <!-- story -->
-      <section class="p-top-story">
+      <section class="p-top__story p-top-story">
         <div class="p-top-story__heading">
 
           <div class="p-top-story__inner l-inner">
@@ -206,7 +206,7 @@
       </section>
 
       <!-- menu -->
-      <section class="p-top-menu">
+      <section class="p-top__menu p-top-menu">
         <div class="l-inner">
           <div class="p-top-menu__inner">
   
@@ -355,8 +355,8 @@
       </section>
 
       <!-- ショップCTA（バナー） -->
-      <div class="p-top-shop">
-        <div class="p-top-shop__inner l-inner">
+      <div class="p-top__net-shop p-cta-shop">
+        <div class="p-cta-shop__inner l-inner">
           <a href="https://nachurarufamu.stores.jp" target="_blank">
             <picture>
               <source media="(min-width: 768px)" srcset="./image/common/banner-shop-pc.jpg">
@@ -367,7 +367,7 @@
       </div>
 
       <!-- インスタ -->
-      <section class="p-top-insta">
+      <section class="p-top__insta p-top-insta">
         <!-- <div class="p-top-insta__inner l-inner"> -->
         <div class="l-inner">
           <div class="p-top-insta__inner">
@@ -443,7 +443,7 @@
       </section>
 
       <!-- アクセス -->
-      <section class="p-top-access">
+      <section class="p-top__access p-top-access">
         <div class="l-inner">
           <div class="p-top-access__inner">
 
@@ -472,31 +472,48 @@
                     <p class="p-top-shop-info__name">natural farm 菓樹（かじゅ）</p>
       
                     <!-- 連絡先ブロック -->
-                    <address class="p-top-shop__contact">
-                      <dl class="p-top-shop__list p-top-shop__contact-list">
-                        <div class="p-top-shop__item">
-                          <dt class="p-top-shop__label">住所</dt>
-                          <dd class="p-top-shop__data">福岡県築上郡上毛町吉岡609</dd>
+                    <!-- <address class="p-top-shop__contact"> -->
+                    <address class="p-top-shop-info__contact">
+                      <!-- <dl class="p-top-shop__list p-top-shop__contact-list"> -->
+                      <dl class="p-top-shop-info__list p-top-shop__contact-list">
+                        <!-- <div class="p-top-shop__item"> -->
+                        <div class="p-top-shop-info__item">
+                          <!-- <dt class="p-top-shop__label">住所</dt> -->
+                          <dt class="p-top-shop-info__label">住所</dt>
+                          <!-- <dd class="p-top-shop__data">福岡県築上郡上毛町吉岡609</dd> -->
+                          <dd class="p-top-shop-info__data">福岡県築上郡上毛町吉岡609</dd>
                         </div>
-                        <div class="p-top-shop__item">
-                          <dt class="p-top-shop__label">TEL</dt>
-                          <dd class="p-top-shop__data p-top-shop__data--en"><a href="tel:0979722410">0979-72-2410</a></dd>
+                        <!-- <div class="p-top-shop__item"> -->
+                        <div class="p-top-shop-info__item">
+                          <!-- <dt class="p-top-shop__label">TEL</dt> -->
+                          <dt class="p-top-shop-info__label">TEL</dt>
+                          <!-- <dd class="p-top-shop__data p-top-shop__data--en"><a href="tel:0979722410">0979-72-2410</a></dd> -->
+                          <dd class="p-top-shop-info__data p-top-shop__data--en"><a href="tel:0979722410">0979-72-2410</a></dd>
                         </div>
                       </dl>
                     </address>
         
                     <!-- 営業情報ブロック -->
-                    <dl class="p-top-shop__list p-top-shop__hours-list">
-                      <div class="p-top-shop__item">
-                        <dt class="p-top-shop__label">営業時間</dt>
-                        <dd class="p-top-shop__data">
-                          <span class="p-top-shop__data--en"><time datetime="11:00">11:00</time> - <time datetime="21:00">21:00</time></span>
-                          <span class="no-break">（ラストオーダー <span class="p-top-shop__data--en"><time datetime="20:00">20:00</time> </span>）</span>
+                    <!-- <dl class="p-top-shop__list p-top-shop__hours-list"> -->
+                    <dl class="p-top-shop-info__list p-top-shop__hours-list">
+                      <!-- <div class="p-top-shop__item"> -->
+                      <div class="p-top-shop-info__item">
+                        <!-- <dt class="p-top-shop__label">営業時間</dt> -->
+                        <dt class="p-top-shop-info__label">営業時間</dt>
+                        <!-- <dd class="p-top-shop__data"> -->
+                        <dd class="p-top-shop-info__data">
+                          <!-- <span class="p-top-shop__data--en"><time datetime="11:00">11:00</time> - <time datetime="21:00">21:00</time></span> -->
+                          <span class="p-top-shop-info__data--en"><time datetime="11:00">11:00</time> - <time datetime="21:00">21:00</time></span>
+                          <!-- <span class="no-break">（ラストオーダー <span class="p-top-shop__data--en"><time datetime="20:00">20:00</time> </span>）</span> -->
+                          <span class="no-break">（ラストオーダー <span class="p-top-shop-info__data--en"><time datetime="20:00">20:00</time> </span>）</span>
                         </dd>
                       </div>
-                      <div class="p-top-shop__item">
-                        <dt class="p-top-shop__label">定休日</dt>
-                        <dd class="p-top-shop__data">木曜日・年末年始</dd>
+                      <!-- <div class="p-top-shop__item"> -->
+                      <div class="p-top-shop-info__item">
+                        <!-- <dt class="p-top-shop__label">定休日</dt> -->
+                        <dt class="p-top-shop-info__label">定休日</dt>
+                        <!-- <dd class="p-top-shop__data">木曜日・年末年始</dd> -->
+                        <dd class="p-top-shop-info__data">木曜日・年末年始</dd>
                       </div>
                     </dl>
                   </div>
@@ -510,7 +527,7 @@
       </section>
 
       <!-- 流れるスライド -->
-      <div class="p-top-slider">
+      <div class="p-top__slider p-top-slider">
 
         <div class="swiper p-top-slider__swiper">
           <div class="swiper-wrapper">
@@ -657,7 +674,6 @@
       </section>
 
       <!-- CTA LINE登録 -->
-      <!-- <div class="p-top-line"> -->
       <div class="p-top__line p-cta-line">
         <div class="l-inner">
           <div class="p-cta-line__inner">

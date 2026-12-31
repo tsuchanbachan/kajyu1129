@@ -1,0 +1,30 @@
+@use "../../global" as *;
+@use "sass:math";
+
+.p-cta-shop {
+  width: 100%;
+  padding-block: 0 4rem;
+
+  @include mq(md) {
+    padding-block: 10rem 15rem;
+  }
+}
+
+.p-cta-shop a {
+  transition: opacity .4s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.p-cta-shop__inner img {
+  aspect-ratio: 335 / 110;
+  object-fit: cover;
+
+  @include mq(md) {
+    aspect-ratio: 1280 / 320;
+  }
+}
